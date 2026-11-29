@@ -1,8 +1,8 @@
 import React from 'react';
-import { aboutNarrative, achievements } from '../data/siteData';
+import { aboutNarrative, achievements, eventsAndInitiatives, personalData } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { Link } from '../router/Router';
-import { IconShield, IconAward, IconTerminal, IconUsers, IconCode, IconGlobe, IconCpu, IconArrowRight } from '../components/Icons';
+import { IconShield, IconAward, IconTerminal, IconUsers, IconCode, IconGlobe, IconCpu, IconArrowRight, IconExternalLink, IconCheck, IconFileText } from '../components/Icons';
 
 export const ExperiencePage = () => {
   const getAchievementIcon = (iconName) => {
@@ -28,7 +28,7 @@ export const ExperiencePage = () => {
     <>
       <SEO
         title="Nikhil Pandey — Experience & Leadership"
-        description="Collegiate technical leadership and governance roles held by Nikhil Pandey, including Technical Vidya Secretary and CSI LTCE Co-Technical Secretary."
+        description="Collegiate technical leadership, institutional responsibilities, summits, workshops, and verified distinctions held by Nikhil Pandey."
         path="/experience"
       />
 
@@ -73,7 +73,7 @@ export const ExperiencePage = () => {
             </p>
           </div>
 
-          <div className="achievements-grid" style={{ marginBottom: '3rem' }}>
+          <div className="achievements-grid" style={{ marginBottom: '3.5rem' }}>
             {achievements.map((item) => (
               <div key={item.id} className="glass-card achievement-card">
                 <div>
@@ -92,17 +92,91 @@ export const ExperiencePage = () => {
             ))}
           </div>
 
+          {/* Events, Summits & Collegiate Technical Initiatives */}
+          <div className="section-header" id="events" style={{ textAlign: 'left', marginBottom: '1.5rem' }}>
+            <span className="section-tag">Summits & Initiatives</span>
+            <h2 className="section-title">Events, Summits & Masterclasses</h2>
+            <p className="section-subtitle" style={{ margin: 0 }}>
+              Documented participation in international summits, technical community workshops, and hackathon orientations.
+            </p>
+          </div>
+
+          <div className="leadership-integration-grid" style={{ marginBottom: '3.5rem' }}>
+            {eventsAndInitiatives.map((evt) => (
+              <div key={evt.id} className="glass-card leadership-card">
+                <div className="leadership-card-header">
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <span className="badge badge-indigo">{evt.category}</span>
+                    {evt.role && <span className="badge badge-cyan">{evt.role}</span>}
+                  </div>
+                  <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>{evt.date}</span>
+                </div>
+                <h3 className="leadership-org-title" style={{ fontSize: '1.15rem' }}>{evt.title}</h3>
+                <div className="leadership-institution" style={{ color: 'var(--accent-cyan)', marginBottom: '0.5rem' }}>
+                  {evt.organizer}
+                </div>
+                <p className="leadership-desc" style={{ marginBottom: '1rem' }}>{evt.description}</p>
+                {evt.partnerNotes && (
+                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'italic', margin: '0 0 1rem 0' }}>
+                    Note: {evt.partnerNotes}
+                  </p>
+                )}
+                {evt.certificateUrl && (
+                  <a
+                    href={evt.certificateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary btn-sm"
+                    style={{ alignSelf: 'flex-start' }}
+                  >
+                    <IconFileText size={14} />
+                    <span>View Participation Certificate</span>
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Ongoing Education & Specialized Coursework */}
+          <div className="section-header" style={{ textAlign: 'left', marginBottom: '1.5rem' }}>
+            <span className="section-tag">Continuous Development</span>
+            <h2 className="section-title">Ongoing Education & Coursework</h2>
+            <p className="section-subtitle" style={{ margin: 0 }}>
+              Active technical coursework strengthening mathematical foundations and advanced machine learning modeling.
+            </p>
+          </div>
+
+          <div style={{ marginBottom: '3.5rem' }}>
+            {personalData.ongoingLearning.map((course) => (
+              <div key={course.id} className="glass-card" style={{ padding: '1.75rem 2rem', borderLeft: '4px solid var(--accent-cyan)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.5rem' }}>
+                  <div>
+                    <span className="badge badge-amber" style={{ marginRight: '0.5rem' }}>{course.status}</span>
+                    <span className="badge badge-neutral">{course.type}</span>
+                    <h3 style={{ fontSize: '1.25rem', color: '#ffffff', margin: '0.5rem 0 0.25rem 0' }}>{course.title}</h3>
+                    <div style={{ color: 'var(--accent-cyan)', fontSize: '0.9rem', fontFamily: 'var(--font-mono)' }}>
+                      {course.institution}
+                    </div>
+                  </div>
+                </div>
+                <p style={{ color: '#cbd5e1', fontSize: '0.925rem', lineHeight: 1.6, margin: '0.5rem 0 0 0' }}>
+                  {course.note}
+                </p>
+              </div>
+            ))}
+          </div>
+
           {/* Cross-Linking Section */}
           <div className="glass-card" style={{ padding: '1.75rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', background: 'rgba(255, 255, 255, 0.02)' }}>
             <div>
               <h3 style={{ fontSize: '1.1rem', color: '#ffffff', margin: '0 0 0.25rem 0' }}>Discover More</h3>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
-                Learn more about Nikhil's full engineering background or review the official resume.
+                Explore verified credentials or review the official engineering resume.
               </p>
             </div>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <Link to="/about" className="btn btn-secondary btn-sm">
-                <span>About Nikhil</span>
+              <Link to="/certifications" className="btn btn-secondary btn-sm">
+                <span>View Certifications</span>
                 <IconArrowRight size={14} />
               </Link>
               <Link to="/resume" className="btn btn-primary btn-sm">

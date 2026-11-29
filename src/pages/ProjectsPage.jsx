@@ -23,7 +23,7 @@ export const ProjectsPage = ({ onToast }) => {
     <>
       <SEO
         title="Nikhil Pandey — Projects | AI/ML, Software & Product Development"
-        description="Explore evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey, including DHARTI, Campus Hub, LIL, and CareConnect."
+        description="Explore evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey, including Project Lekh, Campus Hub, Synapse, and Jeevni."
         path="/projects"
         structuredData={getProjectsJsonLd()}
       />
@@ -117,8 +117,11 @@ export const ProjectsPage = ({ onToast }) => {
 
                   <div className="project-card-body">
                     {/* Metadata Row */}
-                    <div className="project-meta-row">
+                    <div className="project-meta-row" style={{ flexWrap: 'wrap', gap: '0.4rem' }}>
                       <span className="badge badge-cyan">{project.badge}</span>
+                      <span className="badge badge-emerald" style={{ fontSize: '0.72rem' }}>
+                        {project.developmentStatus || project.status}
+                      </span>
                       <span className="badge badge-indigo">
                         <IconUsers size={12} />
                         <span>{project.team.startsWith('Team:') || project.team.startsWith('Developed with') ? project.team : `Team: ${project.team}`}</span>
@@ -180,6 +183,20 @@ export const ProjectsPage = ({ onToast }) => {
                           >
                             <IconPlay size={14} />
                             <span>Video</span>
+                          </a>
+                        )}
+                        {project.presentation?.fileUrl && (
+                          <a
+                            href={project.presentation.fileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-secondary btn-sm"
+                            title={project.presentation.fileUrl.endsWith('.pdf') ? "View Pitch Deck (PDF)" : "Download Deck (PPTX)"}
+                            aria-label={`View Pitch Deck for ${project.title}`}
+                            style={{ borderColor: 'rgba(56, 189, 248, 0.4)', color: 'var(--accent-cyan)' }}
+                          >
+                            <IconFileText size={14} />
+                            <span>Deck</span>
                           </a>
                         )}
                         {project.githubUrl && (

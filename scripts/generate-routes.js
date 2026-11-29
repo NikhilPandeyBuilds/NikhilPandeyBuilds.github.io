@@ -60,7 +60,7 @@ const routes = [
   {
     path: 'projects',
     title: 'Nikhil Pandey — Projects | AI/ML, Software & Product Development',
-    description: 'Explore evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey, including DHARTI, Campus Hub, LIL, and CareConnect.',
+    description: 'Explore evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey, including Project Lekh, Campus Hub, Synapse, and Jeevni.',
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -145,8 +145,8 @@ function generateRoutes() {
     // Update or inject JSON-LD
     if (route.jsonLd) {
       const jsonLdStr = `<script type="application/ld+json" id="page-json-ld">\n${JSON.stringify(route.jsonLd, null, 2)}\n    </script>`;
-      if (routeHtml.includes('<script type="application/ld+json">')) {
-        routeHtml = routeHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, jsonLdStr);
+      if (/<script\s+type=["']?application\/ld\+json["']?/i.test(routeHtml)) {
+        routeHtml = routeHtml.replace(/<script\s+type=["']?application\/ld\+json["']?[\s\S]*?<\/script>/i, jsonLdStr);
       } else {
         routeHtml = routeHtml.replace('</head>', `    ${jsonLdStr}\n  </head>`);
       }

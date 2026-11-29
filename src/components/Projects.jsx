@@ -157,6 +157,20 @@ export const Projects = ({ onToast }) => {
                           <span>Video</span>
                         </a>
                       )}
+                      {project.presentation?.fileUrl && (
+                        <a
+                          href={project.presentation.fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-secondary btn-sm"
+                          title={project.presentation.fileUrl.endsWith('.pdf') ? "View Pitch Deck (PDF)" : "Download Deck (PPTX)"}
+                          aria-label={`View Pitch Deck for ${project.title}`}
+                          style={{ borderColor: 'rgba(56, 189, 248, 0.4)', color: 'var(--accent-cyan)' }}
+                        >
+                          <IconFileText size={14} />
+                          <span>Deck</span>
+                        </a>
+                      )}
                       {project.githubUrl && (
                         <a
                           href={project.githubUrl}

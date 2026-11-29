@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useRouter } from '../router/Router';
 import { IconMenu, IconClose, IconArrowRight } from './Icons';
 
@@ -17,8 +18,99 @@ export const Navbar = () => {
     { label: 'Contact', to: '/contact' },
   ];
 
+  // Lock body scroll and listen for Escape key when mobile menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = originalOverflow || '';
+    };
+  }, [mobileOpen]);
+
   const handleLinkClick = () => {
     setMobileOpen(false);
+  };
+
+  const renderMobileDrawer = () => {
+    if (!mobileOpen) return null;
+
+    const drawerContent = (
+      <div className="mobile-drawer-portal-root">
+        <div
+          className="mobile-drawer-overlay"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+        <aside
+          className="mobile-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation Menu"
+        >
+          <div className="mobile-drawer-header">
+            <Link to="/" className="brand-link" onClick={handleLinkClick}>
+              <span className="brand-monogram">NP</span>
+              <span>Nikhil Pandey</span>
+            </Link>
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close navigation menu"
+            >
+              <IconClose size={20} />
+            </button>
+          </div>
+
+          <nav className="mobile-drawer-links" aria-label="Mobile Navigation Links">
+            <Link
+              to="/"
+              className="mobile-nav-link"
+              activeClassName="active"
+              onClick={handleLinkClick}
+            >
+              <span>Home</span>
+              <IconArrowRight size={14} />
+            </Link>
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="mobile-nav-link"
+                activeClassName="active"
+                onClick={handleLinkClick}
+              >
+                <span>{link.label}</span>
+                <IconArrowRight size={14} />
+              </Link>
+            ))}
+            <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)' }}>
+              <Link
+                to="/contact"
+                className="btn btn-primary"
+                style={{ width: '100%', justifyContent: 'center' }}
+                onClick={handleLinkClick}
+              >
+                Connect With Me
+              </Link>
+            </div>
+          </nav>
+        </aside>
+      </div>
+    );
+
+    return createPortal(drawerContent, document.body);
   };
 
   return (
@@ -60,66 +152,10 @@ export const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
-      {mobileOpen && (
-        <>
-          <div
-            className="mobile-drawer-overlay"
-            onClick={() => setMobileOpen(false)}
-            aria-hidden="true"
-          />
-          <aside className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
-            <div className="mobile-drawer-header">
-              <Link to="/" className="brand-link" onClick={handleLinkClick}>
-                <span className="brand-monogram">NP</span>
-                <span>Nikhil Pandey</span>
-              </Link>
-              <button
-                type="button"
-                className="modal-close-btn"
-                onClick={() => setMobileOpen(false)}
-                aria-label="Close menu"
-              >
-                <IconClose size={20} />
-              </button>
-            </div>
-
-            <nav className="mobile-drawer-links" aria-label="Mobile Navigation Links">
-              <Link
-                to="/"
-                className="mobile-nav-link"
-                activeClassName="active"
-                onClick={handleLinkClick}
-              >
-                <span>Home</span>
-                <IconArrowRight size={14} />
-              </Link>
-              {navLinks.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="mobile-nav-link"
-                  activeClassName="active"
-                  onClick={handleLinkClick}
-                >
-                  <span>{link.label}</span>
-                  <IconArrowRight size={14} />
-                </Link>
-              ))}
-              <div style={{ marginTop: '1.5rem' }}>
-                <Link
-                  to="/contact"
-                  className="btn btn-primary"
-                  style={{ width: '100%' }}
-                  onClick={handleLinkClick}
-                >
-                  Connect With Me
-                </Link>
-              </div>
-            </nav>
-          </aside>
-        </>
-      )}
+      {/* Mobile Drawer portal */}
+      {renderMobileDrawer()}
     </header>
   );
 };
+
+export default Navbar;

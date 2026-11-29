@@ -11,6 +11,7 @@ export const ShortAbout = () => {
       case 'software-products':
         return <IconLayers size={22} />;
       case 'startup-experiments':
+      case 'concurrency-systems':
         return <IconZap size={22} />;
       case 'rapid-prototyping':
         return <IconClock size={22} />;

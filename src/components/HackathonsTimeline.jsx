@@ -1,49 +1,52 @@
 import React, { useState } from 'react';
-import { hackathonsTimeline } from '../data/siteData';
+import { achievementCategories, hackathonsTimeline } from '../data/siteData';
 import { IconAward, IconUsers, IconFileText, IconArrowRight, IconCheck } from './Icons';
 
 export const HackathonsTimeline = () => {
   const [activeFilter, setActiveFilter] = useState('All');
 
-  const filterOptions = ['All', 'National Hackathons', 'Pitching & Case Challenges', 'Data Science & AI'];
+  const filterOptions = [
+    { label: 'All Categories', key: 'All' },
+    { label: 'Hackathons (10)', key: 'Hackathons' },
+    { label: 'Competitions (2)', key: 'Competitions' },
+    { label: 'Pitchathons (1)', key: 'Pitchathons' },
+    { label: 'Summits (1)', key: 'Summits' },
+  ];
 
-  const filteredEntries = hackathonsTimeline.filter((item) => {
-    if (activeFilter === 'All') return true;
-    if (activeFilter === 'National Hackathons') {
-      return item.type.toLowerCase().includes('hackathon') && !item.type.includes('Data Science');
-    }
-    if (activeFilter === 'Pitching & Case Challenges') {
-      return item.type.toLowerCase().includes('pitch') || item.type.toLowerCase().includes('case');
-    }
-    if (activeFilter === 'Data Science & AI') {
-      return item.type.toLowerCase().includes('data science') || item.type.toLowerCase().includes('ai');
-    }
-    return true;
-  });
+  const getFilteredEntries = () => {
+    if (activeFilter === 'All') return hackathonsTimeline;
+    if (activeFilter === 'Hackathons') return achievementCategories.hackathons;
+    if (activeFilter === 'Competitions') return achievementCategories.competitions;
+    if (activeFilter === 'Pitchathons') return achievementCategories.pitchathons;
+    if (activeFilter === 'Summits') return achievementCategories.summits;
+    return hackathonsTimeline;
+  };
+
+  const filteredEntries = getFilteredEntries();
 
   return (
     <section className="section" id="hackathons" aria-labelledby="hackathons-heading">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">Competition Record</span>
+          <span className="section-tag">Achievements & Competitive Record</span>
           <h2 id="hackathons-heading" className="section-title">Hackathons & Competitions</h2>
           <p className="section-subtitle">
-            A concise chronological record of national hackathons, technical innovation sprints, and case challenges.
+            Structured into four distinct primary categories: Hackathons, Competitions, Pitchathons, and Summits.
           </p>
         </div>
 
         {/* Filter bar */}
-        <div className="timeline-filter-bar" role="tablist" aria-label="Filter competitions">
+        <div className="timeline-filter-bar" role="tablist" aria-label="Filter competitions by category">
           {filterOptions.map((opt) => (
             <button
-              key={opt}
+              key={opt.key}
               type="button"
-              className={`filter-btn ${activeFilter === opt ? 'active' : ''}`}
-              onClick={() => setActiveFilter(opt)}
+              className={`filter-btn ${activeFilter === opt.key ? 'active' : ''}`}
+              onClick={() => setActiveFilter(opt.key)}
               role="tab"
-              aria-selected={activeFilter === opt}
+              aria-selected={activeFilter === opt.key}
             >
-              {opt}
+              {opt.label}
             </button>
           ))}
         </div>
@@ -77,7 +80,7 @@ export const HackathonsTimeline = () => {
                 </div>
 
                 <div style={{ fontSize: '0.8rem', color: 'var(--accent-cyan)', marginBottom: '0.4rem', fontFamily: 'var(--font-mono)' }}>
-                  {entry.organizer} · {entry.year}
+                  {entry.organizer} · {entry.dates ? entry.dates : entry.year}
                 </div>
 
                 <p className="timeline-item-desc" style={{ marginBottom: '0.6rem' }}>
@@ -104,14 +107,14 @@ export const HackathonsTimeline = () => {
                       title="View certificate document in Certifications section"
                     >
                       <IconCheck size={12} style={{ color: 'var(--accent-emerald)' }} />
-                      <span>Certificate available</span>
+                      <span>Certificate verified</span>
                     </a>
                   )}
                 </div>
               </div>
 
               <div className="timeline-item-meta">
-                <span className="badge badge-neutral">{entry.type}</span>
+                <span className="badge badge-neutral">{entry.category || entry.type}</span>
               </div>
             </div>
           ))}
@@ -120,3 +123,5 @@ export const HackathonsTimeline = () => {
     </section>
   );
 };
+
+export default HackathonsTimeline;

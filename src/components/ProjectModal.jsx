@@ -20,6 +20,19 @@ export const ProjectModal = ({ project, onClose }) => {
     };
   }, [onClose]);
 
+  useEffect(() => {
+    if (activeTab !== 'evidence' || !project?.presentation?.slides?.length) return;
+    const handleSlideNav = (e) => {
+      if (e.key === 'ArrowRight') {
+        setSelectedSlideIndex((prev) => Math.min(project.presentation.slides.length - 1, prev + 1));
+      } else if (e.key === 'ArrowLeft') {
+        setSelectedSlideIndex((prev) => Math.max(0, prev - 1));
+      }
+    };
+    window.addEventListener('keydown', handleSlideNav);
+    return () => window.removeEventListener('keydown', handleSlideNav);
+  }, [activeTab, project]);
+
   if (!project) return null;
 
   const hasSlides = project.presentation && project.presentation.slides && project.presentation.slides.length > 0;
@@ -102,6 +115,19 @@ export const ProjectModal = ({ project, onClose }) => {
             >
               <IconGithub size={14} />
               <span>GitHub Codebase</span>
+            </a>
+          )}
+          {project.presentation?.fileUrl && (
+            <a
+              href={project.presentation.fileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-sm"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+              title={`View ${project.presentation.filename || 'Presentation'}`}
+            >
+              <IconFileText size={14} />
+              <span>{project.presentation.fileUrl.endsWith('.pdf') ? 'View Pitch Deck (PDF)' : 'Download Deck (PPTX)'}</span>
             </a>
           )}
           {hasSlides && (
@@ -270,6 +296,49 @@ export const ProjectModal = ({ project, onClose }) => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               {/* Slide Previewer */}
               <div className="slide-viewer-container">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', padding: '0.25rem 0' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: '0.9rem', color: '#cbd5e1' }}>
+                      Slide <strong style={{ color: '#ffffff' }}>{selectedSlideIndex + 1}</strong> of <strong style={{ color: '#ffffff' }}>{project.presentation.slides.length}</strong>
+                    </span>
+                    <span className="badge badge-cyan" style={{ fontSize: '0.75rem' }}>
+                      {project.presentation.type || 'Presentation Deck'}
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
+                      disabled={selectedSlideIndex === 0}
+                      onClick={() => setSelectedSlideIndex((prev) => Math.max(0, prev - 1))}
+                    >
+                      ← Previous
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
+                      disabled={selectedSlideIndex === project.presentation.slides.length - 1}
+                      onClick={() => setSelectedSlideIndex((prev) => Math.min(project.presentation.slides.length - 1, prev + 1))}
+                    >
+                      Next →
+                    </button>
+                    {project.presentation.fileUrl && (
+                      <a
+                        href={project.presentation.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary btn-sm"
+                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                      >
+                        <IconFileText size={13} />
+                        <span>{project.presentation.fileUrl.endsWith('.pdf') ? 'Open PDF' : 'Download Deck'}</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+
                 <div className="slide-viewer-main">
                   <img
                     src={project.presentation.slides[selectedSlideIndex].image}

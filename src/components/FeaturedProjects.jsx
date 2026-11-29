@@ -8,8 +8,8 @@ const ProjectModal = lazy(() => import('./ProjectModal').then(m => ({ default: m
 export const FeaturedProjects = () => {
   const [activeModalProject, setActiveModalProject] = useState(null);
 
-  // The three primary featured projects: DHARTI, SevaUpasak, and Mini ICU (CareConnect)
-  const featuredIds = ['dharti', 'seva-upasak', 'careconnect'];
+  // The three selected featured projects: Project Lekh (Systems Reasoning & NLP), Campus Hub (Collegiate Full-Stack), and Synapse (EdTech & Active Recall)
+  const featuredIds = ['project-lekh', 'campus-hub', 'synapse'];
   const featuredList = featuredIds
     .map((id) => projects.find((p) => p.id === id))
     .filter(Boolean);
@@ -21,7 +21,7 @@ export const FeaturedProjects = () => {
           <span className="section-tag">Featured Engineering</span>
           <h2 id="featured-projects-heading" className="section-title">Key Projects & Systems</h2>
           <p className="section-subtitle">
-            Curated highlight of core architectures, social platforms, and community healthcare systems.
+            Curated highlight of systems reasoning pipelines, collegiate architectures, and cognitive edtech platforms.
           </p>
         </div>
 
@@ -30,7 +30,7 @@ export const FeaturedProjects = () => {
           {featuredList.map((project) => {
             const hasSlides = project.presentation && project.presentation.slides && project.presentation.slides.length > 0;
             const previewImage = hasSlides ? project.presentation.slides[0].image : null;
-            const displayTitle = project.id === 'careconnect' ? 'Mini ICU / CareConnect' : project.title;
+            const displayTitle = project.title;
 
             return (
               <article key={project.id} className="glass-card project-showcase-card">

@@ -6,8 +6,8 @@ import { IconCheck, IconFileText, IconArrowRight, IconClose, IconExternalLink } 
 export const FeaturedCertifications = () => {
   const [selectedCert, setSelectedCert] = useState(null);
 
-  // 4 Featured verified credentials
-  const featuredIds = ['cert-pravah', 'cert-hackfusion', 'cert-hackathon-360', 'cert-kdsh'];
+  // 4 Featured verified credentials (featuring newly earned & core credentials)
+  const featuredIds = ['cert-gibc-v2', 'cert-gaia-earthgeeks', 'cert-wcc-forge', 'cert-hackathon-360'];
   const featured = featuredIds
     .map((id) => certifications.find((c) => c.id === id))
     .filter(Boolean);
