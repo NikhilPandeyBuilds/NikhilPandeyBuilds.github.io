@@ -110,12 +110,12 @@ textarea {
   margin-bottom: 2.5rem;
 }
 
-/* Architectural Graph-Paper Grid Surface */
+/* Architectural Ice-Mist Graph-Paper Grid Surface */
 .bg-graph-grid {
   background-color: var(--bg-secondary);
   background-image:
-    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(9, 9, 11, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.065) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -187,6 +187,11 @@ textarea {
   text-decoration: none;
 }
 
+.btn svg {
+  display: block;
+  flex-shrink: 0;
+}
+
 .btn-sm {
   padding: 0.42rem 0.85rem;
   font-size: 0.82rem;
@@ -255,20 +260,45 @@ textarea {
 }
 
 .btn-icon-square {
-  width: 2.85rem;
-  height: 2.85rem;
-  padding: 0;
+  width: 48px;
+  height: 48px;
+  padding: 0 !important;
   background-color: #FFFFFF;
-  color: var(--ink);
+  color: #09090B;
   border: var(--border-ink);
-  box-shadow: var(--shadow-brutal-sm);
-  border-radius: var(--radius-sm);
+  box-shadow: 4px 4px 0px #09090B;
+  border-radius: 10px;
+}
+
+.btn-icon-square--github {
+  background-color: var(--accent-yellow);
+  color: #09090B;
+}
+
+.btn-icon-square--linkedin {
+  background-color: #DBEAFE;
+  color: #09090B;
+}
+
+.btn-icon-square svg {
+  width: 21px;
+  height: 21px;
+  color: #09090B;
+  display: block;
+  flex-shrink: 0;
 }
 
 .btn-icon-square:hover {
-  background-color: var(--accent-yellow);
   transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-brutal);
+  box-shadow: 6px 6px 0px #09090B;
+}
+
+.btn-icon-square--github:hover {
+  background-color: #FEF08A;
+}
+
+.btn-icon-square--linkedin:hover {
+  background-color: #BFDBFE;
 }
 
 .btn-icon-square:active {
@@ -277,12 +307,7 @@ textarea {
 }
 
 .btn-arrow-icon {
-  transition: transform var(--transition-fast);
-}
-
-a:hover .btn-arrow-icon,
-button:hover .btn-arrow-icon {
-  transform: translateX(4px);
+  flex-shrink: 0;
 }
 
 /* Sticker & Metadata Badges */

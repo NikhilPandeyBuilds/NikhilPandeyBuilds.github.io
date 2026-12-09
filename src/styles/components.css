@@ -214,11 +214,11 @@
   border-left: 3px solid var(--accent);
 }
 
-/* 2. Bold Neo-Brutalist Hero Section (Graph-Paper Grid + Stickers)
+/* 2. Bold Neo-Brutalist Hero Section (Ice-Mist Grid + Die-Cut Silhouette + Stickers)
    ========================================================================== */
 .hero-section {
-  padding-top: 3.75rem;
-  padding-bottom: 5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 4.5rem;
   border-bottom: var(--border-ink);
   overflow-x: clip;
 }
@@ -226,14 +226,14 @@
 .hero-editorial-layout {
   display: grid;
   grid-template-columns: 1.18fr 0.82fr;
-  gap: 3.75rem;
+  gap: 3.5rem;
   align-items: center;
 }
 
 @media (max-width: 960px) {
   .hero-editorial-layout {
     grid-template-columns: 1fr;
-    gap: 3.25rem;
+    gap: 3rem;
   }
 }
 
@@ -252,19 +252,19 @@
   background-color: var(--accent-yellow);
   border: var(--border-ink);
   box-shadow: var(--shadow-brutal-sm);
-  padding: 0.38rem 0.85rem;
+  padding: 0.4rem 0.9rem;
   border-radius: var(--radius-xs);
   transform: rotate(-1deg);
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.35rem;
   line-height: 1.4;
 }
 
 .hero-statement-h1 {
-  font-size: clamp(2.45rem, 4.9vw, 3.8rem);
+  font-size: clamp(2.5rem, 4.6vw, 3.85rem);
   font-weight: 800;
   color: var(--ink);
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
   margin-bottom: 1.35rem;
 }
 
@@ -278,9 +278,9 @@
   position: absolute;
   left: -2px;
   right: -2px;
-  bottom: -4px;
+  bottom: -5px;
   width: calc(100% + 4px);
-  height: 11px;
+  height: 12px;
   pointer-events: none;
   z-index: -1;
 }
@@ -292,7 +292,7 @@
 }
 
 .hero-introductory-text {
-  font-size: 1.03rem;
+  font-size: 1.04rem;
   color: var(--text-secondary);
   line-height: 1.7;
   margin-bottom: 1.35rem;
@@ -302,8 +302,8 @@
 .hero-sticker-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1.75rem;
+  gap: 0.65rem;
+  margin-bottom: 1.85rem;
 }
 
 .hero-pill-sticker {
@@ -313,9 +313,9 @@
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
-  padding: 0.3rem 0.72rem;
+  padding: 0.34rem 0.78rem;
   border: var(--border-ink);
-  box-shadow: 2px 2px 0px var(--ink);
+  box-shadow: var(--shadow-brutal-sm);
   border-radius: var(--radius-xs);
   color: var(--ink);
   transition: transform var(--transition-fast);
@@ -326,7 +326,7 @@
 }
 
 .hero-pill--emerald {
-  background-color: rgba(16, 185, 129, 0.22);
+  background-color: rgba(16, 185, 129, 0.25);
 }
 
 .hero-pill--yellow {
@@ -345,56 +345,60 @@
   flex-wrap: wrap;
 }
 
-/* Portrait Stage + Sticker Framing + Floating Badges */
+/* Die-Cut Portrait Stage (ZERO Box, ZERO Frame, ZERO Border-Radius) */
 .hero-editorial-portrait-col {
   display: flex;
   justify-content: center;
-  padding-inline: 1.25rem;
+  align-items: flex-end;
+  padding-inline: 1.5rem;
 }
 
 .hero-sticker-portrait-stage {
   position: relative;
   width: 100%;
-  max-width: 370px;
-  padding: 0.75rem;
+  max-width: 390px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
 }
 
-.hero-sticker-portrait-frame {
+.hero-cutout-img {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 2.5px solid var(--ink);
-  outline: 8px solid #FFFFFF;
-  outline-offset: -10px;
-  background-color: #FFFFFF;
-  padding: 8px;
-  box-shadow: 8px 8px 0px var(--ink);
-  transform: rotate(1.5deg);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  max-width: 380px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin-top: -1.75rem;
+  filter:
+    drop-shadow(4px 0 0 #FFFFFF)
+    drop-shadow(-4px 0 0 #FFFFFF)
+    drop-shadow(0 4px 0 #FFFFFF)
+    drop-shadow(0 -4px 0 #FFFFFF)
+    drop-shadow(3px 3px 0 #FFFFFF)
+    drop-shadow(-3px -3px 0 #FFFFFF)
+    drop-shadow(2.5px 0 0 #09090B)
+    drop-shadow(-2.5px 0 0 #09090B)
+    drop-shadow(0 2.5px 0 #09090B)
+    drop-shadow(0 -2.5px 0 #09090B)
+    drop-shadow(6px 6px 0 #09090B);
+  transition: transform var(--transition-normal);
 }
 
-.hero-sticker-portrait-stage:hover .hero-sticker-portrait-frame {
-  transform: rotate(0deg);
-  box-shadow: 10px 10px 0px var(--ink);
-}
-
-.hero-prominent-portrait-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
-  border-radius: 6px;
-  border: 1.5px solid var(--ink);
+.hero-sticker-portrait-stage:hover .hero-cutout-img {
+  transform: translateY(-4px);
 }
 
 .hero-float-sticker {
   position: absolute;
   z-index: 4;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  padding: 0.36rem 0.78rem;
+  padding: 0.38rem 0.82rem;
   border: var(--border-ink);
   box-shadow: var(--shadow-brutal-sm);
   border-radius: var(--radius-xs);
@@ -410,51 +414,59 @@
 }
 
 .hero-sticker--greeting {
-  top: -8px;
-  right: -14px;
+  top: 7%;
+  right: -8px;
   background-color: #FFFFFF;
   color: var(--ink);
-  transform: rotate(3deg);
+  transform: rotate(3.5deg);
 }
 
 .hero-sticker--ltce {
-  top: 10px;
-  left: -20px;
+  top: 12%;
+  left: -14px;
   background-color: var(--accent-yellow);
   color: var(--ink);
-  transform: rotate(-4deg);
-}
-
-.hero-sticker--ml {
-  top: 26%;
-  right: -24px;
-  background-color: var(--accent-emerald);
-  color: var(--ink);
-  transform: rotate(4deg);
+  transform: rotate(-5deg);
 }
 
 .hero-sticker--builder {
-  top: 44%;
-  left: -28px;
+  top: 38%;
+  left: -26px;
   background-color: var(--accent-cobalt);
   color: #FFFFFF;
+  transform: rotate(-3.5deg);
+}
+
+.hero-sticker--ml {
+  top: 30%;
+  right: -20px;
+  background-color: var(--accent-emerald);
+  color: var(--ink);
+  transform: rotate(4.5deg);
+}
+
+.hero-sticker--python {
+  bottom: 30%;
+  right: -22px;
+  background-color: var(--accent-yellow);
+  color: var(--ink);
   transform: rotate(-3deg);
 }
 
-.hero-sticker--stack {
-  bottom: 15%;
-  right: -22px;
+.hero-sticker--react {
+  bottom: 12%;
+  right: -12px;
   background-color: var(--accent-violet);
   color: #FFFFFF;
-  transform: rotate(-2.5deg);
+  transform: rotate(4deg);
 }
 
 .hero-sticker--fastapi {
-  bottom: -6px;
-  left: -14px;
-  background-color: var(--accent-coral);
-  color: #FFFFFF;
-  transform: rotate(3deg);
+  bottom: 14%;
+  left: -16px;
+  background-color: var(--accent-amber);
+  color: var(--ink);
+  transform: rotate(-4deg);
 }
 
 .hero-spark-accent {
@@ -464,42 +476,49 @@
 }
 
 .hero-spark--top {
-  top: -18px;
-  left: 26%;
+  top: 2%;
+  left: 34%;
 }
 
 .hero-spark--mid-right {
-  bottom: 34%;
-  right: -28px;
+  bottom: 48%;
+  right: -18px;
 }
 
 .hero-spark--bottom-right {
-  bottom: -14px;
-  right: 18%;
+  bottom: 4%;
+  left: 24%;
 }
 
 @media (max-width: 640px) {
   .hero-sticker-portrait-stage {
     max-width: 300px;
   }
+  .hero-cutout-img {
+    max-width: 290px;
+    margin-top: -1rem;
+  }
   .hero-float-sticker {
     font-size: 0.66rem;
     padding: 0.28rem 0.56rem;
   }
   .hero-sticker--ltce {
-    left: -8px;
+    left: -6px;
   }
   .hero-sticker--greeting {
-    right: -6px;
+    right: -4px;
   }
   .hero-sticker--ml {
-    right: -10px;
+    right: -8px;
   }
   .hero-sticker--builder {
-    left: -10px;
+    left: -8px;
   }
-  .hero-sticker--stack {
+  .hero-sticker--python {
     right: -10px;
+  }
+  .hero-sticker--react {
+    right: -6px;
   }
   .hero-sticker--fastapi {
     left: -6px;
@@ -551,7 +570,7 @@
   aspect-ratio: 16 / 9;
   max-height: 205px;
   overflow: hidden;
-  background: linear-gradient(90deg, #FAFAFA 25%, #F0F0F2 50%, #FAFAFA 75%);
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, #EBF1F8 50%, var(--bg-secondary) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.8s infinite linear;
   border-bottom: 1.5px solid var(--ink);
@@ -700,10 +719,10 @@
   width: 100%;
   height: 100%;
   position: relative;
-  background-color: #FAFAFA;
+  background-color: var(--bg-secondary);
   background-image:
-    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(9, 9, 11, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.055) 1px, transparent 1px);
   background-size: 20px 20px;
   display: flex;
   flex-direction: column;
@@ -1262,7 +1281,7 @@
 .cert-card-preview-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: linear-gradient(90deg, #FAFAFA 25%, #F0F0F2 50%, #FAFAFA 75%);
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, #EBF1F8 50%, var(--bg-secondary) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.8s infinite linear;
   padding: 0.45rem;
@@ -1967,8 +1986,8 @@
 .about-band-stone {
   background-color: var(--bg-secondary);
   background-image:
-    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(9, 9, 11, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.065) 1px, transparent 1px);
   background-size: 28px 28px;
   border-radius: var(--radius-md);
   padding: 2.5rem;

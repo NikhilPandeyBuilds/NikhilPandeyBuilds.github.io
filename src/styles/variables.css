@@ -4,28 +4,28 @@
      Expressive Hero + High-Authority Crisp-White (#FFFFFF) Engineering Cards
      ========================================================================== */
 
-  /* Surfaces & Graph-Paper Canvas */
+  /* Surfaces & Graph-Paper Canvas (Crisp White + Ice-Mist) */
   --bg-primary: #FFFFFF;              /* Pure Crisp White */
-  --bg-secondary: #FAFAFA;            /* Crisp Off-White for Graph Grid Bands */
+  --bg-secondary: #F4F7FB;            /* Crisp Cool Ice-Mist */
   --bg-card: #FFFFFF;                 /* Strictly Pure Crisp White Cards */
   --bg-card-on-white: #FFFFFF;
   --bg-card-hover: #FFFFFF;
 
   /* Ink & Typography */
-  --ink: #09090B;                     /* Crisp Neo-Brutalist Ink */
+  --ink: #09090B;                     /* Jet Black Ink */
   --text-primary: #09090B;
   --text-secondary: #3F3F46;
   --text-muted: #71717A;
   --text-dim: #A1A1AA;
 
-  /* Borders & Hard Offset Shadows */
-  --border-ink: 2px solid #09090B;
+  /* Bolder Neo-Brutalist Borders & Hard Offset Shadows */
+  --border-ink: 2.5px solid #09090B;
   --border-subtle: 1.5px solid #E4E4E7;
   --border-medium: #D4D4D8;
   --border-strong: #09090B;
   --shadow-brutal-sm: 3px 3px 0px #09090B;
-  --shadow-brutal: 4px 4px 0px #09090B;
-  --shadow-brutal-hover: 6px 6px 0px #09090B;
+  --shadow-brutal: 5px 5px 0px #09090B;
+  --shadow-brutal-hover: 7px 7px 0px #09090B;
   --shadow-brutal-active: 1px 1px 0px #09090B;
   --shadow-sm: var(--shadow-brutal-sm);
   --shadow-md: var(--shadow-brutal);
@@ -39,12 +39,13 @@
   --text-on-dark: #FFFFFF;
   --text-on-dark-muted: #A1A1AA;
 
-  /* Sticker & Marker Accents */
+  /* Sticker & Highlight Accents */
   --accent: #2563EB;                  /* Cobalt Primary CTA & Progress Bar */
   --accent-hover: #1D4ED8;
   --accent-cobalt: #2563EB;
   --accent-yellow: #FDE047;           /* Sunshine Yellow */
   --accent-coral: #F43F5E;            /* Signal Coral */
+  --accent-amber: #FB923C;            /* Warm Tangerine */
   --accent-emerald: #10B981;          /* Mint Emerald */
   --accent-violet: #8B5CF6;           /* Electric Violet */
   --accent-soft: rgba(37, 99, 235, 0.08);

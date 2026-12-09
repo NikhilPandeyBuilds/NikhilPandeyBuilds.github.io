@@ -5,10 +5,9 @@ import { IconArrowRight, IconGithub, IconLinkedin } from './Icons';
 
 /**
  * Hero — Section 01: Bold Neo-Brutalist Creator Showcase
- * Expressive graph-paper canvas with marker-underlined statement, verified stickers,
- * tactile CTAs, and sticker-framed portrait with floating verified badges.
- * Note: To upgrade to a transparent background-removed portrait cutout, drop a clean
- * alpha PNG at public/images/nikhil-cutout.png and swap the img src below.
+ * Ice-Mist graph-paper canvas, unmistakable "Who I Am" headline with colorful marker
+ * strokes, transparent die-cut portrait silhouette with sticker edge, floating stickers,
+ * and high-contrast GitHub (#FDE047) & LinkedIn (#DBEAFE) square icon buttons.
  */
 export const Hero = () => {
   return (
@@ -22,7 +21,7 @@ export const Hero = () => {
             </div>
 
             <h1 className="hero-statement-h1 hero-stagger-1">
-              Building{' '}
+              Nikhil Pandey — Building{' '}
               <span className="hero-marker-wrap">
                 practical systems.
                 <svg
@@ -51,9 +50,9 @@ export const Hero = () => {
                   aria-hidden="true"
                 >
                   <path
-                    d="M3 8.5C45 3 135 4 177 8"
+                    d="M3 6.5C28 2 52 10 85 5.5C118 1.5 148 9.5 177 5.5"
                     stroke="#F43F5E"
-                    strokeWidth="5"
+                    strokeWidth="4.5"
                     strokeLinecap="round"
                   />
                 </svg>
@@ -61,7 +60,7 @@ export const Hero = () => {
             </h1>
 
             <p className="hero-introductory-text hero-stagger-2">
-              I&apos;m <strong>{personalData.name}</strong> — Builder · Technologist · TechPreneur. Second-year CSE (AI &amp; ML) student focused on end-to-end software systems, long-context NLP verification pipelines, and building practical products with multidisciplinary hackathon teams.
+              Builder · Technologist · TechPreneur crafting practical AI pipelines, healthcare and civic platforms, and full-stack software with multidisciplinary teams.
             </p>
 
             {/* 3 Verified Pill Stickers */}
@@ -84,26 +83,26 @@ export const Hero = () => {
                 href={personalData.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-icon-square"
+                className="btn btn-icon-square btn-icon-square--github"
                 aria-label="GitHub Profile — NikhilPandeyBuilds"
                 title="GitHub — NikhilPandeyBuilds"
               >
-                <IconGithub size={18} />
+                <IconGithub size={20} />
               </a>
               <a
                 href={personalData.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-icon-square"
+                className="btn btn-icon-square btn-icon-square--linkedin"
                 aria-label="LinkedIn Profile — Nikhil Pandey"
                 title="LinkedIn — nikhilpandeybharat"
               >
-                <IconLinkedin size={18} />
+                <IconLinkedin size={20} />
               </a>
             </div>
           </div>
 
-          {/* Right Column: Neo-Brutalist Sticker Portrait Stage & Verified Badges */}
+          {/* Right Column: Die-Cut Sticker Silhouette & Floating Verified Badges */}
           <div className="hero-editorial-portrait-col hero-portrait-settle">
             <div className="hero-sticker-portrait-stage">
               {/* Geometric Spark / Star Outlined Accents */}
@@ -119,7 +118,7 @@ export const Hero = () => {
                   d="M14 2L17.2 10.8L26 14L17.2 17.2L14 26L10.8 17.2L2 14L10.8 10.8L14 2Z"
                   fill="#FDE047"
                   stroke="#09090B"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   strokeLinejoin="round"
                 />
               </svg>
@@ -135,7 +134,7 @@ export const Hero = () => {
                   d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"
                   fill="#2563EB"
                   stroke="#09090B"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   strokeLinejoin="round"
                 />
               </svg>
@@ -151,7 +150,7 @@ export const Hero = () => {
                   d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"
                   fill="#F43F5E"
                   stroke="#09090B"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   strokeLinejoin="round"
                 />
               </svg>
@@ -159,24 +158,23 @@ export const Hero = () => {
               {/* Floating Verified Sticker Badges */}
               <span className="hero-float-sticker hero-sticker--greeting">Hey, I&apos;m Nikhil!</span>
               <span className="hero-float-sticker hero-sticker--ltce">LTCE &apos;29</span>
-              <span className="hero-float-sticker hero-sticker--ml">ML · AI</span>
               <span className="hero-float-sticker hero-sticker--builder">BUILDER</span>
-              <span className="hero-float-sticker hero-sticker--stack">Python · React</span>
-              <span className="hero-float-sticker hero-sticker--fastapi">FastAPI</span>
+              <span className="hero-float-sticker hero-sticker--ml">ML · AI</span>
+              <span className="hero-float-sticker hero-sticker--python">PYTHON</span>
+              <span className="hero-float-sticker hero-sticker--react">REACT</span>
+              <span className="hero-float-sticker hero-sticker--fastapi">FASTAPI</span>
 
-              {/* Sticker Portrait Frame (Crisp fallback when transparent cutout PNG is not supplied) */}
-              <div className="hero-sticker-portrait-frame">
-                <img
-                  src="/images/nikhil-pandey-profile.jpg"
-                  alt="Nikhil Pandey — Builder, Technologist & TechPreneur"
-                  className="hero-prominent-portrait-img"
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                  width="400"
-                  height="500"
-                />
-              </div>
+              {/* Transparent Die-Cut Portrait Silhouette (No Rectangular Box) */}
+              <img
+                src="/images/nikhil-cutout.png"
+                alt="Nikhil Pandey — Builder, Technologist & TechPreneur"
+                className="hero-cutout-img"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                width="480"
+                height="720"
+              />
             </div>
           </div>
         </div>
