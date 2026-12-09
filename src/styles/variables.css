@@ -1,77 +1,79 @@
 :root {
-  /* System Font Stacks - 100% self-contained, no external requests */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* ==========================================================================
+     LIGHT-FIRST EDITORIAL + DEEP-NAVY AUTHORITY DESIGN SYSTEM
+     Nikhil Pandey Builds — Builder · Technologist · TechPreneur
+     ========================================================================== */
 
-  /* Color Palette - Premium Slate & Dark Tech Theme */
-  --bg-primary: #080a0f;
-  --bg-secondary: #0e121b;
-  --bg-tertiary: #141a26;
-  --bg-card: rgba(14, 18, 27, 0.75);
-  --bg-card-hover: rgba(22, 28, 42, 0.85);
-  --bg-glass: rgba(10, 13, 20, 0.75);
-  --bg-glass-subtle: rgba(255, 255, 255, 0.03);
+  /* Core Light-First Surfaces (~80% Canvas) */
+  --bg-primary: #FAF9F6;              /* Warm Off-White */
+  --bg-secondary: #F1F5F9;            /* Pale Slate Surface */
+  --bg-card: #FFFFFF;                 /* Crisp White Card */
+  --bg-card-hover: #FFFFFF;
 
-  /* Border Colors */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.14);
-  --border-highlight: rgba(56, 189, 248, 0.35);
-  --border-accent-amber: rgba(245, 158, 11, 0.4);
+  /* Core Light Ink */
+  --text-primary: #0A1128;            /* Deep Navy Ink */
+  --text-secondary: #334155;          /* Slate Ink */
+  --text-muted: #64748B;              /* Muted Slate */
+  --text-dim: #94A3B8;
 
-  /* Text Colors */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-dim: #475569;
+  /* Deep-Navy Authority Anchor Bands (~20%: Section 3 Hackathons & Section 7 Closing + Footer) */
+  --bg-navy: #0A1128;                 /* Deep Midnight Navy */
+  --bg-navy-deep: #070D1F;            /* Global Footer Navy */
+  --bg-navy-card: #111C3A;            /* Elevated Navy Card */
+  --bg-navy-card-hover: #17254C;
+  --text-on-dark-primary: #F8F9FA;
+  --text-on-dark-secondary: #CBD5E1;
+  --text-on-dark-muted: #94A3B8;
+  --border-dark-subtle: rgba(255, 255, 255, 0.1);
+  --border-dark-medium: rgba(255, 255, 255, 0.2);
 
-  /* Accent Colors */
-  --accent-cyan: #38bdf8;
-  --accent-cyan-glow: rgba(56, 189, 248, 0.15);
-  --accent-indigo: #6366f1;
-  --accent-indigo-glow: rgba(99, 102, 241, 0.15);
-  --accent-emerald: #10b981;
-  --accent-emerald-glow: rgba(16, 185, 129, 0.15);
-  --accent-amber: #f59e0b;
-  --accent-amber-glow: rgba(245, 158, 11, 0.18);
+  /* Restrained Accents */
+  --accent-red: #D83232;              /* Editorial Red */
+  --accent-red-subtle: rgba(216, 50, 50, 0.08);
+  --accent-blue: #2563EB;             /* Confident Cobalt */
+  --accent-blue-hover: #1D4ED8;
+  --accent-blue-subtle: rgba(37, 99, 235, 0.08);
+  --accent-cobalt-border: rgba(37, 99, 235, 0.25);
+  --accent-emerald: #059669;
+  --accent-emerald-subtle: rgba(5, 150, 105, 0.09);
 
-  /* Gradients */
-  --grad-cyan-indigo: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
-  --grad-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
-  --grad-amber: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  /* Hairlines & Borders */
+  --border-hairline: rgba(10, 17, 40, 0.08);
+  --border-subtle: #E2E8F0;
+  --border-medium: #CBD5E1;
+  --border-strong: #0A1128;
 
-  /* Spacing */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-3xl: 4.5rem;
-  --space-4xl: 6rem;
+  /* Typography Stacks */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Layout */
-  --container-max: 1200px;
-  --container-narrow: 860px;
+  /* Grounded Elevation Shadows */
+  --shadow-sm: 0 1px 2px rgba(10, 17, 40, 0.05);
+  --shadow-md: 0 4px 16px rgba(10, 17, 40, 0.07), 0 1px 3px rgba(10, 17, 40, 0.04);
+  --shadow-lg: 0 18px 44px rgba(10, 17, 40, 0.12), 0 4px 12px rgba(10, 17, 40, 0.05);
+  --shadow-dark-card: 0 8px 24px rgba(0, 0, 0, 0.28);
+
+  /* Radii & Layout Bounds */
+  --container-max: 1240px;
+  --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-lg: 14px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
-  --shadow-glow: 0 0 35px -5px var(--accent-cyan-glow);
-
-  /* Transitions */
-  --transition-fast: 0.15s ease;
-  --transition-normal: 0.25s ease;
-  --transition-slow: 0.4s ease;
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Z-indices */
-  --z-nav: 100;
+  --z-normal: 1;
+  --z-sticky: 100;
+  --z-nav: 110;
   --z-drawer: 200;
-  --z-modal: 300;
-  --z-toast: 400;
+  --z-modal: 500;
+  --z-toast: 600;
 }

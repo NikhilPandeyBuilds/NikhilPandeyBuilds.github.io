@@ -3,19 +3,38 @@ import { projects } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { getProjectsJsonLd } from '../utils/seoData';
 import { Link } from '../router/Router';
-import { IconExternalLink, IconGithub, IconArrowRight, IconUsers, IconPlay, IconFileText } from '../components/Icons';
+import { ArchitecturePlaceholder } from '../components/ArchitecturePlaceholder';
+import { IconArrowRight, IconExternalLink, IconGithub, IconPlay, IconUsers, IconFileText } from '../components/Icons';
 
-const ProjectModal = lazy(() => import('../components/ProjectModal').then(m => ({ default: m.ProjectModal })));
+const ProjectModal = lazy(() => import('../components/ProjectModal').then((m) => ({ default: m.ProjectModal })));
 
-export const ProjectsPage = ({ onToast }) => {
+export const ProjectsPage = () => {
+  const [activeCategory, setActiveCategory] = useState('All');
   const [activeModalProject, setActiveModalProject] = useState(null);
-  const [filterCategory, setFilterCategory] = useState('all');
 
-  const filteredProjects = projects.filter((p) => {
-    if (filterCategory === 'all') return true;
-    if (filterCategory === 'mvp') return !!p.liveUrl;
-    if (filterCategory === 'ai') return p.technologies.some(t => t.toLowerCase().includes('ai') || t.toLowerCase().includes('ml') || t.toLowerCase().includes('nlp'));
-    if (filterCategory === 'hackathon') return !!p.competition;
+  const filterTabs = [
+    { key: 'All', label: `All Projects (${projects.length})` },
+    { key: 'AI & Systems', label: 'AI & Systems' },
+    { key: 'Full-Stack & Platforms', label: 'Full-Stack & Platforms' },
+    { key: 'Healthcare & Wellness', label: 'Healthcare & Wellness' },
+    { key: 'Concurrency, Games & SportsTech', label: 'Concurrency, Games & Community' },
+  ];
+
+  const filteredProjects = projects.filter((project) => {
+    if (activeCategory === 'All') return true;
+    const cat = (project.category || '').toLowerCase();
+    if (activeCategory === 'AI & Systems') {
+      return cat.includes('ai') || cat.includes('reasoning') || cat.includes('edge') || cat.includes('vision');
+    }
+    if (activeCategory === 'Full-Stack & Platforms') {
+      return cat.includes('platform') || cat.includes('edtech') || cat.includes('context') || cat.includes('civic');
+    }
+    if (activeCategory === 'Healthcare & Wellness') {
+      return cat.includes('healthcare') || cat.includes('medtech');
+    }
+    if (activeCategory === 'Concurrency, Games & SportsTech') {
+      return cat.includes('concurrency') || cat.includes('game') || cat.includes('sportstech') || cat.includes('developer');
+    }
     return true;
   });
 
@@ -23,77 +42,67 @@ export const ProjectsPage = ({ onToast }) => {
     <>
       <SEO
         title="Nikhil Pandey — Projects | AI/ML, Software & Product Development"
-        description="Explore evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey, including Project Lekh, Campus Hub, Synapse, and Jeevni."
+        description="Explore verified engineering projects, prototypes, and system architectures built by Nikhil Pandey including Project Lekh, Campus Hub, Synapse, and Jeevni."
         path="/projects"
         structuredData={getProjectsJsonLd()}
       />
 
-      <section className="section" id="projects-page" aria-labelledby="projects-page-heading" style={{ paddingTop: '2rem' }}>
+      <section className="section page-section" id="projects-page" aria-labelledby="projects-page-heading">
         <div className="container">
-          {/* Breadcrumb Navigation */}
-          <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
-            <Link to="/" style={{ color: 'var(--text-muted)' }}>Home</Link>
-            <span style={{ color: 'var(--text-dim)' }}>/</span>
-            <span style={{ color: 'var(--accent-cyan)' }}>Projects</span>
-          </div>
+          <nav className="breadcrumb-nav" aria-label="Breadcrumb">
+            <Link to="/" className="breadcrumb-link">Home</Link>
+            <span className="breadcrumb-sep">/</span>
+            <span className="breadcrumb-current">Projects</span>
+          </nav>
 
           <div className="section-header">
-            <span className="section-tag">Complete Portfolio ({projects.length} Projects)</span>
-            <h1 id="projects-page-heading" className="section-title">Evidence-Backed Project Showcases</h1>
+            <span className="section-pretitle">Verified Public Portfolio ({projects.length} Projects)</span>
+            <h1 id="projects-page-heading" className="section-title">
+              Engineering Projects &amp; <em className="editorial-italic">Systems Archive.</em>
+            </h1>
             <p className="section-subtitle">
-              Functional architectures, intelligence systems, and competitive prototypes engineered with multidisciplinary teams and individual research.
+              Full inventory of public projects, live UI prototypes, and documented system architectures across AI/ML, full-stack platforms, and concurrent systems.
             </p>
           </div>
 
-          {/* Filter Controls */}
-          <div className="projects-filter-bar">
-            <button
-              type="button"
-              className={`filter-chip ${filterCategory === 'all' ? 'active' : ''}`}
-              onClick={() => setFilterCategory('all')}
-            >
-              All Showcases ({projects.length})
-            </button>
-            <button
-              type="button"
-              className={`filter-chip ${filterCategory === 'mvp' ? 'active' : ''}`}
-              onClick={() => setFilterCategory('mvp')}
-            >
-              Live MVPs Deployed
-            </button>
-            <button
-              type="button"
-              className={`filter-chip ${filterCategory === 'ai' ? 'active' : ''}`}
-              onClick={() => setFilterCategory('ai')}
-            >
-              AI & Intelligence Models
-            </button>
-            <button
-              type="button"
-              className={`filter-chip ${filterCategory === 'hackathon' ? 'active' : ''}`}
-              onClick={() => setFilterCategory('hackathon')}
-            >
-              Hackathons & Challenges
-            </button>
+          {/* Category Filter Controls */}
+          <div className="projects-filter-bar" role="tablist" aria-label="Filter projects by domain">
+            {filterTabs.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                className={`filter-chip ${activeCategory === tab.key ? 'active' : ''}`}
+                onClick={() => setActiveCategory(tab.key)}
+                role="tab"
+                aria-selected={activeCategory === tab.key}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
           {/* Project Cards Grid */}
-          <div className="projects-showcase-grid" style={{ marginBottom: '3rem' }}>
+          <div className="projects-showcase-grid">
             {filteredProjects.map((project) => {
-              const hasSlides = project.presentation && project.presentation.slides && project.presentation.slides.length > 0;
+              const hasSlides = project.presentation?.slides?.length > 0;
               const previewImage = hasSlides ? project.presentation.slides[0].image : null;
 
               return (
-                <article key={project.id} className="glass-card project-showcase-card">
-                  {/* Visual Preview Header if slides available */}
-                  {previewImage ? (
-                    <div
-                      className="project-card-image-wrap"
-                      onClick={() => setActiveModalProject(project)}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Open presentation for ${project.title}`}
-                    >
+                <article key={project.id} className="card-surface project-showcase-card">
+                  <div
+                    className="project-card-image-wrap"
+                    onClick={() => setActiveModalProject(project)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Open details and architecture for ${project.title}`}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveModalProject(project);
+                      }
+                    }}
+                  >
+                    {previewImage ? (
                       <img
                         src={previewImage}
                         alt={`${project.title} presentation preview`}
@@ -102,51 +111,45 @@ export const ProjectsPage = ({ onToast }) => {
                         width="400"
                         height="225"
                       />
-                      <div className="project-image-overlay">
-                        <span className="badge badge-cyan" style={{ fontSize: '0.75rem' }}>
-                          <IconFileText size={12} />
-                          <span>Inspect Architecture & Slides</span>
-                        </span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="project-card-image-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '160px', background: 'rgba(15, 23, 42, 0.6)' }}>
-                      <span className="badge badge-indigo">{project.badge}</span>
-                    </div>
-                  )}
+                    ) : (
+                      <ArchitecturePlaceholder project={project} />
+                    )}
+                  </div>
 
                   <div className="project-card-body">
-                    {/* Metadata Row */}
-                    <div className="project-meta-row" style={{ flexWrap: 'wrap', gap: '0.4rem' }}>
-                      <span className="badge badge-cyan">{project.badge}</span>
-                      <span className="badge badge-emerald" style={{ fontSize: '0.72rem' }}>
+                    <div className="project-meta-row">
+                      <span className="badge badge-cobalt">{project.badge}</span>
+                      <span className="badge badge-status">
                         {project.developmentStatus || project.status}
                       </span>
-                      <span className="badge badge-indigo">
+                      <span className="badge badge-neutral">
                         <IconUsers size={12} />
-                        <span>{project.team.startsWith('Team:') || project.team.startsWith('Developed with') ? project.team : `Team: ${project.team}`}</span>
+                        <span>{project.team}</span>
                       </span>
                     </div>
 
-                    <h2 className="project-card-title" style={{ fontSize: '1.25rem', marginTop: '0.5rem' }}>{project.title}</h2>
+                    <h2
+                      className="project-card-title"
+                      onClick={() => setActiveModalProject(project)}
+                    >
+                      {project.title}
+                    </h2>
                     <p className="project-card-subtitle">{project.subtitle}</p>
                     <p className="project-card-problem">{project.problem}</p>
 
-                    {/* Technology Tags */}
                     <div className="project-tech-tags">
                       {project.technologies.slice(0, 4).map((tech, idx) => (
-                        <span key={idx} className="badge badge-neutral" style={{ fontSize: '0.72rem' }}>
+                        <span key={idx} className="tech-pill-item">
                           {tech}
                         </span>
                       ))}
                       {project.technologies.length > 4 && (
-                        <span className="badge badge-neutral" style={{ fontSize: '0.72rem' }}>
+                        <span className="tech-pill-item tech-pill-more">
                           +{project.technologies.length - 4} more
                         </span>
                       )}
                     </div>
 
-                    {/* Action Bar */}
                     <div className="project-card-actions">
                       <button
                         type="button"
@@ -154,10 +157,10 @@ export const ProjectsPage = ({ onToast }) => {
                         onClick={() => setActiveModalProject(project)}
                       >
                         <span>Deep Dive Case Study</span>
-                        <IconArrowRight size={14} />
+                        <IconArrowRight size={14} className="btn-arrow-icon" />
                       </button>
 
-                      <div style={{ display: 'flex', gap: '0.4rem' }}>
+                      <div className="project-external-links">
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}
@@ -179,7 +182,6 @@ export const ProjectsPage = ({ onToast }) => {
                             className="btn btn-secondary btn-sm"
                             title="Watch Demo Video"
                             aria-label={`Watch Demo Video for ${project.title}`}
-                            style={{ borderColor: 'rgba(239, 68, 68, 0.4)', color: '#f87171' }}
                           >
                             <IconPlay size={14} />
                             <span>Video</span>
@@ -191,9 +193,8 @@ export const ProjectsPage = ({ onToast }) => {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-secondary btn-sm"
-                            title={project.presentation.fileUrl.endsWith('.pdf') ? "View Pitch Deck (PDF)" : "Download Deck (PPTX)"}
-                            aria-label={`View Pitch Deck for ${project.title}`}
-                            style={{ borderColor: 'rgba(56, 189, 248, 0.4)', color: 'var(--accent-cyan)' }}
+                            title={project.presentation.fileUrl.endsWith('.pdf') ? 'View Pitch Deck (PDF)' : 'Download Deck (PPTX)'}
+                            aria-label={`Open Presentation Deck for ${project.title}`}
                           >
                             <IconFileText size={14} />
                             <span>Deck</span>
@@ -220,26 +221,23 @@ export const ProjectsPage = ({ onToast }) => {
           </div>
 
           {/* Internal Cross-Linking Section */}
-          <div className="glass-card" style={{ padding: '1.75rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', background: 'rgba(255, 255, 255, 0.02)' }}>
+          <div className="cross-link-banner">
             <div>
-              <h3 style={{ fontSize: '1.1rem', color: '#ffffff', margin: '0 0 0.25rem 0' }}>Explore Related Records</h3>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
-                See how these projects were created in hackathon sprints or inspect verified credentials.
-              </p>
+              <h3>Explore Related Records</h3>
+              <p>See how these projects were created in hackathon sprints or inspect verified credentials.</p>
             </div>
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="cross-link-actions">
               <Link to="/hackathons" className="btn btn-secondary btn-sm">
-                <span>View Hackathons</span>
-                <IconArrowRight size={14} />
+                <span>View Achievements</span>
+                <IconArrowRight size={14} className="btn-arrow-icon" />
               </Link>
-              <Link to="/resume" className="btn btn-secondary btn-sm">
-                <span>Download Resume</span>
+              <Link to="/certifications" className="btn btn-primary btn-sm">
+                <span>View Certifications</span>
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Project Detail Modal */}
         {activeModalProject && (
           <Suspense fallback={null}>
             <ProjectModal

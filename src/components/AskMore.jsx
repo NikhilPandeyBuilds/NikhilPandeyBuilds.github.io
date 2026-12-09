@@ -1,53 +1,95 @@
 import React from 'react';
+import { personalData, projects, certifications, achievementCategories, hackathonsTimeline } from '../data/siteData';
 import { Link } from '../router/Router';
-import { IconArrowRight, IconLayers, IconAward, IconFileText, IconShield, IconCpu, IconMail } from './Icons';
+import { useReveal } from '../hooks/useReveal';
+import {
+  IconArrowRight,
+  IconLinkedin,
+  IconGithub,
+  IconFileText,
+  IconLayers,
+  IconAward,
+  IconCpu,
+  IconShield,
+  IconMail,
+} from './Icons';
 
+/**
+ * AskMore — Section 07: Deep-Navy Closing Authority Band
+ * Computes all archive counts dynamically from siteData.js.
+ */
 export const AskMore = () => {
+  const [sectionRef, isVisible] = useReveal();
+
+  const trackCount = Object.keys(achievementCategories).length;
+
   const exploreLinks = [
-    { label: 'Explore All Projects', to: '/projects', icon: <IconLayers size={18} />, tag: '8 Systems' },
-    { label: 'Explore Hackathons', to: '/hackathons', icon: <IconAward size={18} />, tag: '8 Sprints' },
-    { label: 'View Certifications', to: '/certifications', icon: <IconFileText size={18} />, tag: '8 Verified' },
-    { label: 'View Experience', to: '/experience', icon: <IconShield size={18} />, tag: 'Leadership' },
-    { label: 'View Technical Skills', to: '/skills', icon: <IconCpu size={18} />, tag: 'Stack' },
-    { label: 'View Official Resume', to: '/resume', icon: <IconFileText size={18} />, tag: 'PDF' },
-    { label: 'Connect Directly', to: '/contact', icon: <IconMail size={18} />, tag: 'Channels' },
+    { label: 'Explore All Projects', to: '/projects', icon: <IconLayers size={15} />, tag: `${projects.length} Projects` },
+    { label: 'Explore Achievements', to: '/hackathons', icon: <IconAward size={15} />, tag: `${trackCount} Tracks (${hackathonsTimeline.length})` },
+    { label: 'View Experience & Governance', to: '/experience', icon: <IconShield size={15} />, tag: 'Leadership' },
+    { label: 'Inspect Technical Skills', to: '/skills', icon: <IconCpu size={15} />, tag: 'Matrix' },
+    { label: 'View Verified Credentials', to: '/certifications', icon: <IconFileText size={15} />, tag: `${certifications.length} Verified` },
+    { label: 'Official Resume PDF', to: '/resume', icon: <IconFileText size={15} />, tag: 'Document' },
   ];
 
   return (
-    <section className="section" id="ask-more" aria-labelledby="ask-more-heading" style={{ paddingTop: '2rem', paddingBottom: '3rem' }}>
+    <section
+      ref={sectionRef}
+      className={`section navy-anchor-section contact-closing-section reveal-section ${isVisible ? 'is-visible' : ''}`}
+      id="contact-closing"
+      aria-labelledby="contact-closing-heading"
+    >
       <div className="container">
-        <div className="glass-card" style={{ padding: '2.5rem 2rem', textAlign: 'center', background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(2, 6, 23, 0.85) 100%)', border: '1px solid rgba(56, 189, 248, 0.25)' }}>
-          <span className="section-tag" style={{ marginBottom: '0.75rem' }}>Ask More & Explore</span>
-          <h2 id="ask-more-heading" style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.75rem' }}>
-            Explore the Complete Engineering Portfolio
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '640px', margin: '0 auto 2rem auto', lineHeight: 1.6 }}>
-            Looking for detailed architecture diagrams, slide decks, verified credentials, or competition records? Navigate directly to any section below.
-          </p>
+        <div className="contact-closing-card">
+          <div className="closing-content-wrap">
+            <span className="section-pretitle section-pretitle--on-dark">Initiate Dialogue</span>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
-            {exploreLinks.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="btn btn-secondary btn-sm"
-                style={{
-                  padding: '0.6rem 1.15rem',
-                  fontSize: '0.85rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  borderColor: 'rgba(255, 255, 255, 0.12)',
-                }}
+            <h2 id="contact-closing-heading" className="closing-headline">
+              Have something <em className="editorial-italic editorial-italic--on-dark">interesting</em> in mind?
+            </h2>
+
+            <p className="closing-description">
+              Whether you are looking to collaborate on hackathons, discuss systems architecture, or explore collegiate technology initiatives, I&apos;m always open to meaningful engineering conversations.
+            </p>
+
+            <div className="closing-action-buttons">
+              <Link to="/contact" className="btn btn-primary btn-lg">
+                <IconMail size={16} />
+                <span>Start a Conversation</span>
+              </Link>
+              <a
+                href={personalData.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-on-dark-outline btn-lg"
               >
-                <span style={{ color: 'var(--accent-cyan)', display: 'flex', alignItems: 'center' }}>
-                  {item.icon}
-                </span>
-                <span>{item.label}</span>
-                <span className="badge badge-neutral" style={{ fontSize: '0.65rem', padding: '0.1rem 0.4rem', marginLeft: '0.2rem' }}>
-                  {item.tag}
-                </span>
-                <IconArrowRight size={12} style={{ opacity: 0.6 }} />
+                <IconLinkedin size={16} />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={personalData.contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-on-dark-outline btn-lg"
+              >
+                <IconGithub size={16} />
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Specialized Portfolio Directory Navigation */}
+        <div className="portfolio-directory-wrap">
+          <div className="directory-header-label">SPECIALIZED PORTFOLIO ARCHIVES</div>
+
+          <div className="directory-chips-row">
+            {exploreLinks.map((item) => (
+              <Link key={item.to} to={item.to} className="directory-nav-chip">
+                <span className="directory-chip-icon">{item.icon}</span>
+                <span className="directory-chip-label">{item.label}</span>
+                <span className="directory-chip-tag">{item.tag}</span>
+                <IconArrowRight size={12} className="directory-chip-arrow btn-arrow-icon" />
               </Link>
             ))}
           </div>
@@ -56,3 +98,5 @@ export const AskMore = () => {
     </section>
   );
 };
+
+export default AskMore;

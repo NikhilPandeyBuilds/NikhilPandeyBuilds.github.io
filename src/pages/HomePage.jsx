@@ -10,6 +10,16 @@ import { AskMore } from '../components/AskMore';
 import { SITE_CONFIG } from '../config/site';
 import { getHomeJsonLd } from '../utils/seoData';
 
+/**
+ * HomePage — Original Information Architecture (7 Preserved Sections)
+ * 1. Hero (Refined Editorial Hero)
+ * 2. Key Projects (Bold Cut-Paper Collage 3-Card Row + View All Projects)
+ * 3. Featured Hackathons (Competitive Record)
+ * 4. Featured Certifications (Verified Credentials)
+ * 5. Featured Experience (Leadership & Governance)
+ * 6. Short About (Personal Composition & Teams)
+ * 7. Ask More / Closing (Editorial Dialogue & Directory)
+ */
 export const HomePage = ({ onToast }) => {
   return (
     <>

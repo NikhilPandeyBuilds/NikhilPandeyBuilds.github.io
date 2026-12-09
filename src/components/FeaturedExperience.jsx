@@ -1,43 +1,73 @@
 import React from 'react';
 import { aboutNarrative } from '../data/siteData';
 import { Link } from '../router/Router';
-import { IconShield, IconArrowRight } from './Icons';
+import { useReveal } from '../hooks/useReveal';
+import { IconArrowRight, IconCheck } from './Icons';
 
+/**
+ * FeaturedExperience — Section 05: Experience & Governance (Light Editorial Canvas)
+ * Accurately presents Technical Vidya (Secretary), GDG on Campus LTCoE (Management Associate),
+ * CSI LTCE (Co-Technical Secretary), and TechPreneur 1.0 (Part of the Organizing Team).
+ */
 export const FeaturedExperience = () => {
   const leadership = aboutNarrative.leadershipPositions;
+  const [sectionRef, isVisible] = useReveal();
 
   return (
-    <section className="section" id="featured-experience" aria-labelledby="featured-experience-heading">
+    <section
+      ref={sectionRef}
+      className={`section featured-experience-section reveal-section ${isVisible ? 'is-visible' : ''}`}
+      id="featured-experience"
+      aria-labelledby="featured-experience-heading"
+    >
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">Institutional Responsibility</span>
-          <h2 id="featured-experience-heading" className="section-title">Leadership & Governance</h2>
+          <span className="section-pretitle">Experience &amp; Governance</span>
+          <h2 id="featured-experience-heading" className="section-title">
+            Collegiate Governance &amp; <em className="editorial-italic">Technical Leadership.</em>
+          </h2>
           <p className="section-subtitle">
-            Student chapter governance, technical department coordination, and pan-India collegiate initiatives.
+            Leading collegiate technical initiatives, contributing to collegiate event operations and coordination, and organizing hackathon orientations across institutional computer science cohorts.
           </p>
         </div>
 
-        <div className="leadership-integration-grid" style={{ marginBottom: '2.5rem' }}>
-          {leadership.map((item) => (
-            <div key={item.id} className="glass-card leadership-card">
-              <div className="leadership-card-header">
-                <span className="badge badge-cyan">{item.role}</span>
-                <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>{item.period}</span>
+        <div className="leadership-editorial-list">
+          {leadership.map((item, idx) => (
+            <article
+              key={item.id}
+              className="leadership-editorial-card reveal-stagger-item"
+              style={{ '--stagger-idx': idx }}
+            >
+              <div>
+                <div className="leadership-card-top-row">
+                  <span className="leadership-role-badge">{item.role}</span>
+                  <span className="leadership-period-label">{item.period}</span>
+                </div>
+
+                <h3 className="leadership-org-name">{item.organization}</h3>
+
+                <div className="leadership-institution-label">{item.institution}</div>
+
+                <p className="leadership-description-text">{item.description}</p>
               </div>
-              <h3 className="leadership-org-title" style={{ fontSize: '1.1rem' }}>{item.organization}</h3>
-              <div className="leadership-institution">{item.institution}</div>
-              <p className="leadership-desc">{item.description}</p>
-            </div>
+
+              <div className="leadership-verified-footer">
+                <IconCheck size={14} />
+                <span>OFFICIAL APPOINTMENT</span>
+              </div>
+            </article>
           ))}
         </div>
 
-        <div style={{ textAlign: 'center' }}>
-          <Link to="/experience" className="btn btn-secondary" style={{ padding: '0.75rem 2rem' }}>
-            <span>View Full Experience & Achievements</span>
-            <IconArrowRight size={16} />
+        <div className="experience-view-all-row">
+          <Link to="/experience" className="btn btn-secondary btn-lg">
+            <span>Explore Complete Governance &amp; Experience Archive</span>
+            <IconArrowRight size={14} className="btn-arrow-icon" />
           </Link>
         </div>
       </div>
     </section>
   );
 };
+
+export default FeaturedExperience;

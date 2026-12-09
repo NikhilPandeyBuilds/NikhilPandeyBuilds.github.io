@@ -5,7 +5,7 @@ import { Link } from '../router/Router';
 import { IconFileText, IconExternalLink, IconArrowRight } from '../components/Icons';
 
 export const ResumePage = () => {
-  const resumeUrl = "/resume/Nikhil_Pandey_Final_A4_Portrait_Resume_v4.pdf";
+  const resumeUrl = '/resume/Nikhil_Pandey_Final_A4_Portrait_Resume_v4.pdf';
 
   return (
     <>
@@ -15,43 +15,42 @@ export const ResumePage = () => {
         path="/resume"
       />
 
-      <section className="section" id="resume-page" aria-labelledby="resume-page-heading" style={{ paddingTop: '2rem' }}>
+      <section className="section page-section" id="resume-page" aria-labelledby="resume-page-heading">
         <div className="container">
-          {/* Breadcrumb Navigation */}
-          <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
-            <Link to="/" style={{ color: 'var(--text-muted)' }}>Home</Link>
-            <span style={{ color: 'var(--text-dim)' }}>/</span>
-            <span style={{ color: 'var(--accent-cyan)' }}>Resume</span>
-          </div>
+          <nav className="breadcrumb-nav" aria-label="Breadcrumb">
+            <Link to="/" className="breadcrumb-link">Home</Link>
+            <span className="breadcrumb-sep">/</span>
+            <span className="breadcrumb-current">Resume</span>
+          </nav>
 
           <div className="section-header">
-            <span className="section-tag">Verified Curriculum Vitae</span>
-            <h1 id="resume-page-heading" className="section-title">Official Resume & Academic Summary</h1>
+            <span className="section-pretitle">Verified Curriculum Vitae</span>
+            <h1 id="resume-page-heading" className="section-title">
+              Official Resume &amp; <em className="editorial-italic">Academic Summary.</em>
+            </h1>
             <p className="section-subtitle">
-              Verified second-year B.Tech CSE (AI & ML) student credentials, focus areas, and institutional standing.
+              Verified second-year B.Tech CSE (AI &amp; ML) student credentials, focus areas, and institutional standing.
             </p>
           </div>
 
           {/* Resume Summary Card */}
-          <div className="glass-card resume-card" style={{ marginBottom: '2.5rem' }}>
+          <div className="card-surface resume-card">
             <div className="resume-details">
-              <h2 className="resume-name" style={{ fontSize: '1.6rem' }}>{resumeData.heading}</h2>
+              <h2 className="resume-name">{resumeData.heading}</h2>
               <p className="resume-sub">{resumeData.subheading}</p>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
-                {resumeData.institution}
-              </p>
+              <p className="resume-inst">{resumeData.institution}</p>
               <p className="resume-summary-text">{resumeData.summary}</p>
 
               <div className="focus-pills-row">
                 {resumeData.focusAreas.map((area, idx) => (
-                  <span key={idx} className="badge badge-indigo">
+                  <span key={idx} className="badge badge-cobalt">
                     {area}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', flexShrink: 0 }}>
+            <div className="resume-actions-col">
               <a
                 href={resumeUrl}
                 target="_blank"
@@ -75,34 +74,45 @@ export const ResumePage = () => {
             </div>
           </div>
 
-          {/* Embedded Native PDF Viewer */}
-          <div className="glass-card" style={{ padding: '1.5rem', marginBottom: '2.5rem', overflow: 'hidden' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span className="badge badge-cyan">Document Preview</span>
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>Nikhil_Pandey_Final_A4_Portrait_Resume_v4.pdf</span>
+          {/* Mobile Action Fallback Card + Desktop PDF Preview */}
+          <div className="card-surface resume-viewer-card">
+            <div className="resume-viewer-topbar">
+              <div className="resume-file-meta">
+                <span className="badge badge-cobalt">Document Preview</span>
+                <span className="resume-filename">Nikhil_Pandey_Final_A4_Portrait_Resume_v4.pdf</span>
               </div>
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary btn-sm"
-              >
-                <IconExternalLink size={14} />
-                <span>Full Window View</span>
-              </a>
+              <div className="resume-viewer-actions">
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                  download="Nikhil_Pandey_Final_A4_Portrait_Resume_v4.pdf"
+                >
+                  <IconFileText size={14} />
+                  <span>Download PDF</span>
+                </a>
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  <IconExternalLink size={14} />
+                  <span>Full Window View</span>
+                </a>
+              </div>
             </div>
 
-            <div style={{ width: '100%', height: '800px', borderRadius: 'var(--radius-md)', overflow: 'hidden', background: '#020408', border: '1px solid var(--border-subtle)' }}>
-              <object
-                data={resumeUrl}
-                type="application/pdf"
-                width="100%"
-                height="100%"
-                style={{ border: 'none' }}
-              >
-                <div style={{ padding: '3rem 1.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                  <p style={{ marginBottom: '1.25rem' }}>PDF preview is rendered natively by your browser or device.</p>
+            {/* Mobile Notice Banner (for iOS/Android browsers that disable inline PDF embed) */}
+            <div className="resume-mobile-fallback-banner">
+              <p>On mobile devices, use the buttons above to view or download the A4 Portrait PDF directly.</p>
+            </div>
+
+            <div className="resume-pdf-frame-wrap">
+              <object data={resumeUrl} type="application/pdf" className="resume-pdf-object">
+                <div className="resume-fallback-inner">
+                  <p>Inline PDF preview is not supported in this browser view.</p>
                   <a
                     href={resumeUrl}
                     target="_blank"
@@ -110,25 +120,22 @@ export const ResumePage = () => {
                     className="btn btn-primary"
                   >
                     <IconFileText size={16} />
-                    <span>View Official PDF</span>
+                    <span>Open Official Resume PDF</span>
                   </a>
                 </div>
               </object>
             </div>
           </div>
 
-          {/* Cross-Linking Section */}
-          <div className="glass-card" style={{ padding: '1.75rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', background: 'rgba(255, 255, 255, 0.02)' }}>
+          <div className="cross-link-banner">
             <div>
-              <h3 style={{ fontSize: '1.1rem', color: '#ffffff', margin: '0 0 0.25rem 0' }}>Connect or Explore Projects</h3>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
-                Explore live project prototypes or connect directly for collaborative discussions.
-              </p>
+              <h3>Connect or Explore Projects</h3>
+              <p>Explore live project prototypes or connect directly for collaborative discussions.</p>
             </div>
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="cross-link-actions">
               <Link to="/projects" className="btn btn-secondary btn-sm">
                 <span>Explore Projects</span>
-                <IconArrowRight size={14} />
+                <IconArrowRight size={14} className="btn-arrow-icon" />
               </Link>
               <Link to="/contact" className="btn btn-primary btn-sm">
                 <span>Contact Nikhil</span>

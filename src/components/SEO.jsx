@@ -53,12 +53,14 @@ export function SEO({
     setMeta('property', 'og:title', pageTitle);
     setMeta('property', 'og:description', pageDescription);
     setMeta('property', 'og:site_name', SITE_CONFIG.author);
+    setMeta('property', 'og:image', SITE_CONFIG.defaultOgImage);
 
     // 5. Twitter Card Tags
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:url', canonicalUrl);
     setMeta('name', 'twitter:title', pageTitle);
     setMeta('name', 'twitter:description', pageDescription);
+    setMeta('name', 'twitter:image', SITE_CONFIG.defaultOgImage);
 
     // 6. JSON-LD Structured Data
     if (structuredData) {

@@ -10,7 +10,7 @@ const RouterContext = createContext({
  */
 export function normalizePath(path = '/') {
   if (!path) return '/';
-  const clean = path.split('?')[0].split('#')[0].trim();
+  const clean = path.split('?')[0].split('#')[0].trim().toLowerCase();
   if (clean === '' || clean === '/') return '/';
   return clean.replace(/\/+$/, '');
 }

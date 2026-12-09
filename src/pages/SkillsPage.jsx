@@ -13,29 +13,30 @@ export const SkillsPage = () => {
         path="/skills"
       />
 
-      <section className="section" id="skills-page" aria-labelledby="skills-page-heading" style={{ paddingTop: '2rem' }}>
+      <section className="section page-section" id="skills-page" aria-labelledby="skills-page-heading">
         <div className="container">
-          {/* Breadcrumb Navigation */}
-          <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
-            <Link to="/" style={{ color: 'var(--text-muted)' }}>Home</Link>
-            <span style={{ color: 'var(--text-dim)' }}>/</span>
-            <span style={{ color: 'var(--accent-cyan)' }}>Skills</span>
-          </div>
+          <nav className="breadcrumb-nav" aria-label="Breadcrumb">
+            <Link to="/" className="breadcrumb-link">Home</Link>
+            <span className="breadcrumb-sep">/</span>
+            <span className="breadcrumb-current">Skills</span>
+          </nav>
 
           <div className="section-header">
-            <span className="section-tag">Capabilities & Learning</span>
-            <h1 id="skills-page-heading" className="section-title">Technical Skills & Focus Areas</h1>
+            <span className="section-pretitle">Capabilities &amp; Learning</span>
+            <h1 id="skills-page-heading" className="section-title">
+              Technical Skills &amp; <em className="editorial-italic">Focus Areas.</em>
+            </h1>
             <p className="section-subtitle">
               Grounded inventory of active engineering capabilities and areas under active coursework and system development.
             </p>
           </div>
 
-          <div className="skills-container" style={{ marginBottom: '3rem' }}>
+          <div className="skills-container">
             {/* Categorized Skills Grid */}
             <div className="skills-categories-grid">
               {technicalSkills.categories.map((cat, idx) => (
-                <div key={idx} className="glass-card skill-category-card">
-                  <h2 className="skill-category-title" style={{ fontSize: '1.15rem' }}>{cat.name}</h2>
+                <div key={idx} className="card-surface skill-category-card">
+                  <h2 className="skill-category-title">{cat.name}</h2>
                   <div className="skill-tags-list">
                     {cat.skills.map((skill, sIdx) => (
                       <span key={sIdx} className="skill-tag-pill">
@@ -47,13 +48,15 @@ export const SkillsPage = () => {
               ))}
             </div>
 
-            {/* Distinct Active Learning Container: Currently Developing */}
-            <div className="developing-container">
+            {/* Distinct Active Learning Container */}
+            <div className="card-surface developing-container">
               <div className="developing-header">
-                <IconCpu size={20} style={{ color: 'var(--accent-cyan)' }} />
+                <div className="dimension-icon-wrap" aria-hidden="true">
+                  <IconCpu size={20} />
+                </div>
                 <div>
-                  <h2 className="developing-title" style={{ fontSize: '1.15rem' }}>Currently Developing & Deepening</h2>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                  <h2 className="developing-title">Currently Developing &amp; Deepening</h2>
+                  <p className="developing-subtitle">
                     Active learning targets being expanded through academic coursework, architectural builds, and technical literature.
                   </p>
                 </div>
@@ -70,18 +73,15 @@ export const SkillsPage = () => {
             </div>
           </div>
 
-          {/* Cross-Linking Section */}
-          <div className="glass-card" style={{ padding: '1.75rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', background: 'rgba(255, 255, 255, 0.02)' }}>
+          <div className="cross-link-banner">
             <div>
-              <h3 style={{ fontSize: '1.1rem', color: '#ffffff', margin: '0 0 0.25rem 0' }}>See Skills in Action</h3>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
-                Explore live MVPs and functional prototypes demonstrating these capabilities.
-              </p>
+              <h3>See Skills in Action</h3>
+              <p>Explore live MVPs and functional prototypes demonstrating these capabilities.</p>
             </div>
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="cross-link-actions">
               <Link to="/projects" className="btn btn-primary btn-sm">
                 <span>Explore Projects</span>
-                <IconArrowRight size={14} />
+                <IconArrowRight size={14} className="btn-arrow-icon" />
               </Link>
               <Link to="/resume" className="btn btn-secondary btn-sm">
                 <span>View Resume</span>
