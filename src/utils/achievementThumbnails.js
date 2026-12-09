@@ -16,7 +16,7 @@ export function getAchievementThumbnail(entry, projects = [], certifications = [
     : null;
 
   if (linkedProject) {
-    const firstSlideImg = linkedProject.presentation?.slides?.[0]?.image;
+    const firstSlideImg = linkedProject.thumbnail || linkedProject.presentation?.slides?.[0]?.image;
     if (firstSlideImg) {
       return {
         kind: 'project-image',

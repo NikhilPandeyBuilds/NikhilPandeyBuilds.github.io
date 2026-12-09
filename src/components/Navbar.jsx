@@ -5,7 +5,33 @@ import { IconMenu, IconClose, IconArrowRight } from './Icons';
 
 export const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const { currentPath } = useRouter();
+
+  // Reading progress bar along navbar bottom border
+  useEffect(() => {
+    let rafId = null;
+    const updateProgress = () => {
+      rafId = null;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const next = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      setScrollProgress(next);
+    };
+
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateProgress);
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [currentPath]);
 
   const navLinks = [
     { label: 'About', to: '/about' },
@@ -154,6 +180,13 @@ export const Navbar = () => {
 
       {/* Mobile Drawer portal */}
       {renderMobileDrawer()}
+
+      {/* Reading progress hairline */}
+      <div
+        className="navbar-progress-bar"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
     </header>
   );
 };

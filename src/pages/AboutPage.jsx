@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '../config/site';
 import { SEO } from '../components/SEO';
 import { getAboutJsonLd } from '../utils/seoData';
 import { Link } from '../router/Router';
+import { Reveal } from '../components/Reveal';
 import {
   IconGithub,
   IconLinkedin,
@@ -49,45 +50,47 @@ export const AboutPage = () => {
           </nav>
 
           {/* Profile Header Block */}
-          <div className="card-surface about-profile-banner">
-            <div className="about-profile-photo-col">
-              <div className="about-portrait-frame about-portrait-frame--lg">
-                <img
-                  src="/images/nikhil-pandey-profile.jpg"
-                  alt="Nikhil Deviprasad Pandey"
-                  className="about-portrait-img"
-                  loading="eager"
-                  width="280"
-                  height="350"
-                />
+          <Reveal>
+            <div className="card-surface about-profile-banner">
+              <div className="about-profile-photo-col">
+                <div className="about-portrait-frame about-portrait-frame--lg">
+                  <img
+                    src="/images/nikhil-pandey-profile.jpg"
+                    alt="Nikhil Deviprasad Pandey"
+                    className="about-portrait-img"
+                    loading="eager"
+                    decoding="async"
+                    width="280"
+                    height="350"
+                  />
+                </div>
               </div>
-            </div>
 
-            <div className="about-profile-info-col">
-              <span className="section-pretitle">Professional Profile</span>
-              <h1 id="about-page-heading" className="about-page-name">
-                {personalData.name}
-              </h1>
-              <p className="about-full-name-mono">
-                Full Name: {SITE_CONFIG.fullName}
-              </p>
-              <p className="about-page-headline">
-                {personalData.headline}
-              </p>
-              <p className="about-page-statement">
-                {personalData.primaryStatement}
-              </p>
+              <div className="about-profile-info-col">
+                <span className="section-pretitle">ABOUT</span>
+                <h1 id="about-page-heading" className="about-page-name">
+                  {personalData.name}
+                </h1>
+                <p className="about-full-name-mono">
+                  {SITE_CONFIG.fullName}
+                </p>
+                <p className="about-page-headline">
+                  {personalData.headline}
+                </p>
+                <p className="about-page-statement">
+                  {personalData.primaryStatement}
+                </p>
 
-              {/* Verified Education Box */}
-              <div className="about-education-box">
-                <strong>
-                  {personalData.education.degree} ({personalData.education.specialization})
-                </strong>
-                <span>
-                  {personalData.education.institution} · {personalData.education.currentStage}
-                </span>
-                <div className="about-education-loc">Location: {SITE_CONFIG.location}</div>
-              </div>
+                {/* Education Line */}
+                <div className="about-education-box">
+                  <strong>
+                    {personalData.education.degree} ({personalData.education.specialization})
+                  </strong>
+                  <span>
+                    {personalData.education.institution} · {personalData.education.currentStage}
+                  </span>
+                  <div className="about-education-loc">{SITE_CONFIG.location}</div>
+                </div>
 
               {/* Social Channels & Deep Links */}
               <div className="about-profile-actions">
@@ -133,47 +136,54 @@ export const AboutPage = () => {
                 </Link>
               </div>
             </div>
-          </div>
+            </div>
+          </Reveal>
 
           {/* Narrative Biography */}
-          <div className="section-header" style={{ textAlign: 'left', marginBottom: '2rem' }}>
-            <span className="section-pretitle">Background &amp; Journey</span>
-            <h2 className="section-title">Engineering Philosophy &amp; Approach</h2>
-          </div>
+          <Reveal delay={50}>
+            <div className="about-band-stone">
+              <div className="section-header" style={{ textAlign: 'left', marginBottom: '2rem' }}>
+                <span className="section-pretitle">BACKGROUND</span>
+                <h2 className="section-title">How I Approach Engineering</h2>
+              </div>
 
-          <div className="about-grid">
-            <div className="about-narrative-text">
-              {aboutNarrative.bio.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
+              <div className="about-grid">
+                <div className="about-narrative-text">
+                  {aboutNarrative.bio.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
 
-            <div>
-              <h3 className="about-pillars-heading">Core Operating Pillars</h3>
-              <div className="about-dimensions">
-                {aboutNarrative.dimensions.map((dim) => (
-                  <div key={dim.id} className="card-surface dimension-card">
-                    <div className="dimension-icon-wrap" aria-hidden="true">
-                      {getDimensionIcon(dim.id)}
-                    </div>
-                    <h4 className="dimension-title">{dim.title}</h4>
-                    <span className="dimension-focus">{dim.focus}</span>
-                    <p className="dimension-desc">{dim.description}</p>
+                <div>
+                  <h3 className="about-pillars-heading">Focus Areas</h3>
+                  <div className="about-dimensions">
+                    {aboutNarrative.dimensions.map((dim) => (
+                      <div key={dim.id} className="card-surface dimension-card">
+                        <div className="dimension-icon-wrap" aria-hidden="true">
+                          {getDimensionIcon(dim.id)}
+                        </div>
+                        <h4 className="dimension-title">{dim.title}</h4>
+                        <span className="dimension-focus">{dim.focus}</span>
+                        <p className="dimension-desc">{dim.description}</p>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Collegiate Leadership & Student Governance */}
           <div className="about-governance-section">
-            <div className="section-header" style={{ textAlign: 'left', marginBottom: '2rem' }}>
-              <span className="section-pretitle">Student Governance</span>
-              <h2 className="section-title">Collegiate Leadership &amp; Institutional Responsibility</h2>
-              <p className="section-subtitle" style={{ margin: 0 }}>
-                Verified positions of responsibility within college societies and national initiatives.
-              </p>
-            </div>
+            <Reveal>
+              <div className="section-header" style={{ textAlign: 'left', marginBottom: '2rem' }}>
+                <span className="section-pretitle">EXPERIENCE</span>
+                <h2 className="section-title">Leadership &amp; Campus Roles</h2>
+                <p className="section-subtitle" style={{ margin: 0 }}>
+                  Student chapter roles, event coordination, and collegiate initiatives at LTCE.
+                </p>
+              </div>
+            </Reveal>
 
             <div className="leadership-editorial-list">
               {aboutNarrative.leadershipPositions.map((item) => (

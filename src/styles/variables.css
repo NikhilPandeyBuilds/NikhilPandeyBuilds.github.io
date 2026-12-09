@@ -1,59 +1,53 @@
 :root {
   /* ==========================================================================
-     LIGHT-FIRST EDITORIAL + DEEP-NAVY AUTHORITY DESIGN SYSTEM
+     WARM STONE & INK EDITORIAL SYSTEM
      Nikhil Pandey Builds — Builder · Technologist · TechPreneur
      ========================================================================== */
 
-  /* Core Light-First Surfaces (~80% Canvas) */
-  --bg-primary: #FAF9F6;              /* Warm Off-White */
-  --bg-secondary: #F1F5F9;            /* Pale Slate Surface */
-  --bg-card: #FFFFFF;                 /* Crisp White Card */
+  /* Light Canvas & Surfaces */
+  --bg-primary: #F5F4EF;              /* Warm Alabaster */
+  --bg-secondary: #ECEAE2;            /* Soft Warm Stone */
+  --bg-card: #FFFFFF;                 /* Crisp Ivory Card */
   --bg-card-hover: #FFFFFF;
+  --border-subtle: #E4E1D8;
+  --border-medium: #D6D2C7;
+  --border-strong: #C9C4B8;
 
-  /* Core Light Ink */
-  --text-primary: #0A1128;            /* Deep Navy Ink */
-  --text-secondary: #334155;          /* Slate Ink */
-  --text-muted: #64748B;              /* Muted Slate */
-  --text-dim: #94A3B8;
+  /* Typography Ink (Light Sections) */
+  --text-primary: #161614;            /* Deep Warm Ink */
+  --text-secondary: #4B4A45;          /* Warm Slate */
+  --text-muted: #76736B;              /* Stone Gray */
+  --text-dim: #9C988F;
 
-  /* Deep-Navy Authority Anchor Bands (~20%: Section 3 Hackathons & Section 7 Closing + Footer) */
-  --bg-navy: #0A1128;                 /* Deep Midnight Navy */
-  --bg-navy-deep: #070D1F;            /* Global Footer Navy */
-  --bg-navy-card: #111C3A;            /* Elevated Navy Card */
-  --bg-navy-card-hover: #17254C;
-  --text-on-dark-primary: #F8F9FA;
-  --text-on-dark-secondary: #CBD5E1;
-  --text-on-dark-muted: #94A3B8;
-  --border-dark-subtle: rgba(255, 255, 255, 0.1);
-  --border-dark-medium: rgba(255, 255, 255, 0.2);
+  /* Dark Anchor Bands (ONLY FeaturedHackathons and Footer) */
+  --bg-dark: #141413;                 /* Deep Warm Charcoal / Obsidian */
+  --bg-dark-card: #1D1D1B;
+  --bg-dark-card-hover: #252522;
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --border-dark-medium: rgba(255, 255, 255, 0.22);
+  --text-on-dark: #F5F4EF;
+  --text-on-dark-muted: #A8A59E;
 
-  /* Restrained Accents */
-  --accent-red: #D83232;              /* Editorial Red */
-  --accent-red-subtle: rgba(216, 50, 50, 0.08);
-  --accent-blue: #2563EB;             /* Confident Cobalt */
-  --accent-blue-hover: #1D4ED8;
-  --accent-blue-subtle: rgba(37, 99, 235, 0.08);
-  --accent-cobalt-border: rgba(37, 99, 235, 0.25);
-  --accent-emerald: #059669;
-  --accent-emerald-subtle: rgba(5, 150, 105, 0.09);
+  /* Single Signature Accent (Burnt Terracotta) */
+  --accent: #C2410C;
+  --accent-hover: #9A3412;
+  --accent-soft: rgba(194, 65, 12, 0.08);
+  --accent-border: rgba(194, 65, 12, 0.25);
 
-  /* Hairlines & Borders */
-  --border-hairline: rgba(10, 17, 40, 0.08);
-  --border-subtle: #E2E8F0;
-  --border-medium: #CBD5E1;
-  --border-strong: #0A1128;
+  /* Status & Verification Green */
+  --accent-emerald: #15803D;
+  --accent-emerald-soft: rgba(21, 128, 61, 0.08);
 
-  /* Typography Stacks */
-  --font-display: 'Instrument Serif', Georgia, serif;
+  /* Typography Stacks (One Confident Sans + Clean Mono) */
   --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Grounded Elevation Shadows */
-  --shadow-sm: 0 1px 2px rgba(10, 17, 40, 0.05);
-  --shadow-md: 0 4px 16px rgba(10, 17, 40, 0.07), 0 1px 3px rgba(10, 17, 40, 0.04);
-  --shadow-lg: 0 18px 44px rgba(10, 17, 40, 0.12), 0 4px 12px rgba(10, 17, 40, 0.05);
-  --shadow-dark-card: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 1px 2px rgba(22, 22, 20, 0.04);
+  --shadow-md: 0 8px 24px rgba(22, 22, 20, 0.06), 0 1px 3px rgba(22, 22, 20, 0.04);
+  --shadow-lg: 0 20px 44px rgba(22, 22, 20, 0.11), 0 4px 12px rgba(22, 22, 20, 0.05);
+  --shadow-dark-card: 0 8px 24px rgba(0, 0, 0, 0.3);
 
   /* Radii & Layout Bounds */
   --container-max: 1240px;
@@ -64,10 +58,10 @@
   --radius-full: 9999px;
 
   /* Motion Curves */
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 0.26s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Z-indices */
   --z-normal: 1;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { personalData, projects, certifications, achievementCategories, hackathonsTimeline } from '../data/siteData';
 import { Link } from '../router/Router';
-import { useReveal } from '../hooks/useReveal';
+import { Reveal } from './Reveal';
 import {
   IconArrowRight,
   IconLinkedin,
@@ -15,12 +15,9 @@ import {
 } from './Icons';
 
 /**
- * AskMore — Section 07: Deep-Navy Closing Authority Band
- * Computes all archive counts dynamically from siteData.js.
+ * AskMore — Section 07: Contact & Directory Band
  */
 export const AskMore = () => {
-  const [sectionRef, isVisible] = useReveal();
-
   const trackCount = Object.keys(achievementCategories).length;
 
   const exploreLinks = [
@@ -34,66 +31,69 @@ export const AskMore = () => {
 
   return (
     <section
-      ref={sectionRef}
-      className={`section navy-anchor-section contact-closing-section reveal-section ${isVisible ? 'is-visible' : ''}`}
+      className="section contact-closing-section"
       id="contact-closing"
       aria-labelledby="contact-closing-heading"
     >
       <div className="container">
-        <div className="contact-closing-card">
-          <div className="closing-content-wrap">
-            <span className="section-pretitle section-pretitle--on-dark">Initiate Dialogue</span>
+        <Reveal>
+          <div className="contact-closing-card">
+            <div className="closing-content-wrap">
+              <span className="section-pretitle">CONTACT</span>
 
-            <h2 id="contact-closing-heading" className="closing-headline">
-              Have something <em className="editorial-italic editorial-italic--on-dark">interesting</em> in mind?
-            </h2>
+              <h2 id="contact-closing-heading" className="closing-headline">
+                Have something interesting in mind?
+              </h2>
 
-            <p className="closing-description">
-              Whether you are looking to collaborate on hackathons, discuss systems architecture, or explore collegiate technology initiatives, I&apos;m always open to meaningful engineering conversations.
-            </p>
+              <p className="closing-description">
+                Whether you are looking to collaborate on hackathons, discuss systems architecture, or explore collegiate initiatives, I&apos;m always open to thoughtful engineering conversations.
+              </p>
 
-            <div className="closing-action-buttons">
-              <Link to="/contact" className="btn btn-primary btn-lg">
-                <IconMail size={16} />
-                <span>Start a Conversation</span>
-              </Link>
-              <a
-                href={personalData.contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-on-dark-outline btn-lg"
-              >
-                <IconLinkedin size={16} />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={personalData.contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-on-dark-outline btn-lg"
-              >
-                <IconGithub size={16} />
-                <span>GitHub</span>
-              </a>
+              <div className="closing-action-buttons">
+                <Link to="/contact" className="btn btn-primary btn-lg">
+                  <IconMail size={16} />
+                  <span>Start a Conversation</span>
+                </Link>
+                <a
+                  href={personalData.contact.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-lg"
+                >
+                  <IconLinkedin size={16} />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={personalData.contact.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-lg"
+                >
+                  <IconGithub size={16} />
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Specialized Portfolio Directory Navigation */}
-        <div className="portfolio-directory-wrap">
-          <div className="directory-header-label">SPECIALIZED PORTFOLIO ARCHIVES</div>
+        <Reveal delay={80}>
+          <div className="portfolio-directory-wrap">
+            <div className="directory-header-label">PORTFOLIO SECTIONS</div>
 
-          <div className="directory-chips-row">
-            {exploreLinks.map((item) => (
-              <Link key={item.to} to={item.to} className="directory-nav-chip">
-                <span className="directory-chip-icon">{item.icon}</span>
-                <span className="directory-chip-label">{item.label}</span>
-                <span className="directory-chip-tag">{item.tag}</span>
-                <IconArrowRight size={12} className="directory-chip-arrow btn-arrow-icon" />
-              </Link>
-            ))}
+            <div className="directory-chips-row">
+              {exploreLinks.map((item) => (
+                <Link key={item.to} to={item.to} className="directory-nav-chip">
+                  <span className="directory-chip-icon">{item.icon}</span>
+                  <span className="directory-chip-label">{item.label}</span>
+                  <span className="directory-chip-tag">{item.tag}</span>
+                  <IconArrowRight size={12} className="directory-chip-arrow btn-arrow-icon" />
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -15,12 +15,12 @@ export const Hero = () => {
       <div className="container">
         <div className="hero-editorial-layout">
           {/* Left Column: Personal Brand, Positioning & Editorial Copy */}
-          <div className="hero-editorial-content hero-enter">
-            <h1 className="hero-editorial-name">
+          <div className="hero-editorial-content">
+            <h1 className="hero-editorial-name hero-stagger-1">
               {personalData.name}
             </h1>
 
-            <div className="hero-professional-positioning">
+            <div className="hero-professional-positioning hero-stagger-1">
               <span className="positioning-item">Builder</span>
               <span className="positioning-dot" aria-hidden="true">·</span>
               <span className="positioning-item">Technologist</span>
@@ -28,24 +28,20 @@ export const Hero = () => {
               <span className="positioning-item positioning-highlight">TechPreneur</span>
             </div>
 
-            <p className="hero-headline-statement">
-              Building practical systems. <em className="editorial-italic">Engineering</em> with precision.
+            <p className="hero-headline-statement hero-stagger-2">
+              Building practical systems. Engineering with precision.
             </p>
 
-            <p className="hero-introductory-text">
+            <p className="hero-introductory-text hero-stagger-2">
               Second-year Computer Science &amp; Engineering (AI &amp; ML) student at Lokmanya Tilak College of Engineering. Focused on end-to-end systems architecture, long-context NLP verification pipelines, and building practical technology products with multidisciplinary hackathon teams.
             </p>
 
-            <div className="hero-education-line">
-              <span className="education-degree">
-                {personalData.education.degree} ({personalData.education.specialization})
-              </span>
-              <span className="education-separator" aria-hidden="true">—</span>
-              <span className="education-school">{personalData.education.institution}</span>
+            <div className="hero-education-text hero-stagger-2">
+              B.Tech in CSE (AI &amp; ML), {personalData.education.institution} · Navi Mumbai
             </div>
 
             {/* Direct Primary Actions */}
-            <div className="hero-action-row">
+            <div className="hero-action-row hero-stagger-3">
               <a href="#featured-projects" className="btn btn-primary btn-lg">
                 <span>Explore Key Projects</span>
                 <IconArrowRight size={16} className="btn-arrow-icon" />
@@ -60,7 +56,7 @@ export const Hero = () => {
             </div>
 
             {/* Verified External Channels */}
-            <div className="hero-verified-channels">
+            <div className="hero-verified-channels hero-stagger-3">
               <a
                 href={personalData.contact.linkedin}
                 target="_blank"
@@ -89,13 +85,14 @@ export const Hero = () => {
           </div>
 
           {/* Right Column: Prominent 4:5 Portrait Above the Fold */}
-          <div className="hero-editorial-portrait-col hero-enter-delayed">
+          <div className="hero-editorial-portrait-col hero-portrait-settle">
             <div className="hero-prominent-portrait-frame">
               <img
                 src="/images/nikhil-pandey-profile.jpg"
                 alt="Nikhil Pandey — Builder, Technologist & TechPreneur"
                 className="hero-prominent-portrait-img"
                 loading="eager"
+                decoding="async"
                 fetchPriority="high"
                 width="400"
                 height="500"

@@ -168,9 +168,9 @@ export const ContactPage = ({ onToast }) => {
           </nav>
 
           <div className="section-header">
-            <span className="section-pretitle">Direct Communication</span>
+            <span className="section-pretitle">CONTACT</span>
             <h1 id="contact-page-heading" className="section-title">
-              Let's Connect &amp; <em className="editorial-italic">Collaborate.</em>
+              Let&apos;s Connect &amp; Collaborate
             </h1>
             <p className="section-subtitle">
               Open to discussions with builders, researchers, founders, and engineers working on practical software systems and technical challenges.
@@ -430,7 +430,7 @@ export const ContactPage = ({ onToast }) => {
                 <div className="contact-base-kicker">LOCATION &amp; ACADEMIC BASE</div>
                 <div className="contact-base-org">{personalData.education.institution}</div>
                 <div className="contact-base-sub">
-                  Navi Mumbai, Maharashtra, India · {personalData.education.currentStage} {personalData.education.degree} ({personalData.education.specialization})
+                  Navi Mumbai, Maharashtra, India · B.Tech in CSE (AI &amp; ML), {personalData.education.institution}
                 </div>
               </div>
             </div>

@@ -2,6 +2,7 @@ import React, { useState, Suspense, lazy } from 'react';
 import { achievementCategories, hackathonsTimeline, projects, certifications } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { Link } from '../router/Router';
+import { Reveal } from '../components/Reveal';
 import { getAchievementThumbnail } from '../utils/achievementThumbnails';
 import { ArchitecturePlaceholder } from '../components/ArchitecturePlaceholder';
 import {
@@ -97,26 +98,17 @@ export const HackathonsPage = () => {
             <span className="breadcrumb-current">Achievements</span>
           </nav>
 
-          <div className="section-header">
-            <span className="section-pretitle">Verified Competitive &amp; Sprint Record</span>
-            <h1 id="hackathons-page-heading" className="section-title">
-              Achievements &amp; <em className="editorial-italic">Competitive Record.</em>
-            </h1>
-            <p className="section-subtitle">
-              Structured into four distinct primary categories: Hackathons, Competitions, Pitchathons, and Summits.
-            </p>
-            <div className="achievement-summary-strip achievement-summary-strip--light">
-              <strong>{totalEntries} Verified Records</strong>
-              <span aria-hidden="true"> — </span>
-              <span>{achievementCategories.hackathons.length} Hackathons</span>
-              <span aria-hidden="true"> · </span>
-              <span>{achievementCategories.competitions.length} Competitions</span>
-              <span aria-hidden="true"> · </span>
-              <span>{achievementCategories.pitchathons.length} {achievementCategories.pitchathons.length === 1 ? 'Pitchathon' : 'Pitchathons'}</span>
-              <span aria-hidden="true"> · </span>
-              <span>{achievementCategories.summits.length} {achievementCategories.summits.length === 1 ? 'Summit' : 'Summits'}</span>
+          <Reveal>
+            <div className="section-header">
+              <span className="section-pretitle">COMPETITIONS &amp; RECORDS</span>
+              <h1 id="hackathons-page-heading" className="section-title">
+                Achievements &amp; Competitions
+              </h1>
+              <p className="section-subtitle">
+                Categorized across hackathons, case competitions, startup pitchathons, and global youth summits.
+              </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Primary Category Selector Tabs */}
           <div className="projects-filter-bar" role="tablist" aria-label="Filter achievements by category">
@@ -149,7 +141,7 @@ export const HackathonsPage = () => {
               <div key={cat.key} className="achievement-category-section" id={`category-${cat.key}`}>
                 <div className="achievement-category-header">
                   <div className="achievement-category-meta">
-                    <span className="badge badge-cobalt">{cat.tag}</span>
+                    <span className="badge badge-accent">{cat.tag}</span>
                     <span className="achievement-category-count">
                       {cat.count} {cat.count === 1 ? 'Record' : 'Records'}
                     </span>
@@ -195,6 +187,7 @@ export const HackathonsPage = () => {
                                     alt={thumb.alt}
                                     className={thumb.kind === 'cert-preview' ? 'achievement-thumb-img--contain' : 'achievement-thumb-img--cover'}
                                     loading="lazy"
+                                    decoding="async"
                                     width="400"
                                     height="225"
                                   />
@@ -214,7 +207,7 @@ export const HackathonsPage = () => {
                           <h3 className="achievement-card-name">{entry.name}</h3>
 
                           <div className="achievement-card-badges">
-                            <span className={`badge ${entry.isHighlight ? 'badge-red' : 'badge-cobalt'}`}>
+                            <span className={`badge ${entry.isHighlight ? 'badge-status' : 'badge-accent'}`}>
                               <IconAward size={13} />
                               <span>{entry.role}</span>
                             </span>
@@ -300,7 +293,7 @@ export const HackathonsPage = () => {
               <div className="modal-header">
                 <div>
                   <div className="modal-badges-row">
-                    <span className="badge badge-cobalt">{activeCert.badge}</span>
+                    <span className="badge badge-accent">{activeCert.badge}</span>
                     <span className="badge badge-neutral">{activeCert.date}</span>
                   </div>
                   <h3 className="modal-main-title">{activeCert.title}</h3>

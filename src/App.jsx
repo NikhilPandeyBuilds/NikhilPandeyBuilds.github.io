@@ -1,19 +1,17 @@
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState } from 'react';
 import { Router, useRouter } from './router/Router';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
 import { HomePage } from './pages/HomePage';
-
-// Lazy-load dedicated non-homepage pages for route-level code splitting & fast initial load
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
-const HackathonsPage = lazy(() => import('./pages/HackathonsPage'));
-const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
-const CertificationsPage = lazy(() => import('./pages/CertificationsPage'));
-const SkillsPage = lazy(() => import('./pages/SkillsPage'));
-const ResumePage = lazy(() => import('./pages/ResumePage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
+import AboutPage from './pages/AboutPage';
+import ProjectsPage from './pages/ProjectsPage';
+import HackathonsPage from './pages/HackathonsPage';
+import ExperiencePage from './pages/ExperiencePage';
+import CertificationsPage from './pages/CertificationsPage';
+import SkillsPage from './pages/SkillsPage';
+import ResumePage from './pages/ResumePage';
+import ContactPage from './pages/ContactPage';
 
 function AppContent() {
   const [toastMessage, setToastMessage] = useState(null);
@@ -57,16 +55,9 @@ function AppContent() {
 
       {/* Main Content Area */}
       <main id="main-content" tabIndex={-1}>
-        <Suspense
-          fallback={
-            <div className="container" style={{ padding: '6rem 1rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-              <div className="status-dot" style={{ margin: '0 auto 1rem auto', width: '12px', height: '12px' }} />
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.875rem' }}>Loading section...</p>
-            </div>
-          }
-        >
+        <div key={currentPath} className="page-transition-wrap">
           {renderPage()}
-        </Suspense>
+        </div>
       </main>
 
       {/* Global Footer */}

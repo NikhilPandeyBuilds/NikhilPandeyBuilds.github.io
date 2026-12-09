@@ -1,7 +1,7 @@
 import React, { useState, Suspense, lazy } from 'react';
 import { achievementCategories, hackathonsTimeline, projects, certifications } from '../data/siteData';
 import { Link } from '../router/Router';
-import { useReveal } from '../hooks/useReveal';
+import { Reveal } from './Reveal';
 import { getAchievementThumbnail } from '../utils/achievementThumbnails';
 import { ArchitecturePlaceholder } from './ArchitecturePlaceholder';
 import { IconAward, IconUsers, IconArrowRight, IconCalendar, IconClose, IconExternalLink } from './Icons';
@@ -9,29 +9,23 @@ import { IconAward, IconUsers, IconArrowRight, IconCalendar, IconClose, IconExte
 const ProjectModal = lazy(() => import('./ProjectModal').then((m) => ({ default: m.ProjectModal })));
 
 /**
- * FeaturedHackathons — Section 03: Competitive Sprint Record (Deep-Navy Authority Band)
- * Displays dynamic verified counts, interactive category filters, crisp 16:9 MVP/Cert thumbnails
- * on every card (zero overlaid text), height cap of 6 cards on homepage Hackathons filter,
- * and direct modal inspection for linked projects or certificates.
+ * FeaturedHackathons — Section 03: Hackathons, Pitchathons & Summits (Obsidian Dark Band)
+ * Displays 3 curated highlight cards by default:
+ * 1. Pitchathon 1.0, 2. National Level Hackathon 360° 2.0, 3. GAIA EarthGeeks Summit 2026.
  */
 export const FeaturedHackathons = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeProject, setActiveProject] = useState(null);
   const [activeCert, setActiveCert] = useState(null);
-  const [sectionRef, isVisible] = useReveal();
 
   const categories = ['All', 'Hackathons', 'Pitchathons', 'Competitions', 'Summits'];
 
   const totalCount = hackathonsTimeline.length;
   const hackCount = achievementCategories.hackathons.length;
-  const compCount = achievementCategories.competitions.length;
-  const pitchCount = achievementCategories.pitchathons.length;
-  const summitCount = achievementCategories.summits.length;
 
   const defaultHighlights = [
     hackathonsTimeline.find((h) => h.id === 'pitchathon'),
     hackathonsTimeline.find((h) => h.id === 'hackathon-360'),
-    hackathonsTimeline.find((h) => h.id === 'kdsh'),
     hackathonsTimeline.find((h) => h.id === 'gaia-summit-2026'),
   ].filter(Boolean);
 
@@ -43,7 +37,7 @@ export const FeaturedHackathons = () => {
           return cat === activeCategory.toLowerCase();
         });
 
-  const isHomepageCapped = activeCategory === 'Hackathons' && matchingRecords.length > 6;
+  const isHomepageCapped = activeCategory !== 'All' && matchingRecords.length > 6;
   const displayedRecords = isHomepageCapped ? matchingRecords.slice(0, 6) : matchingRecords;
 
   const handleCardInspect = (thumb) => {
@@ -57,37 +51,25 @@ export const FeaturedHackathons = () => {
 
   return (
     <section
-      ref={sectionRef}
-      className={`section navy-anchor-section featured-hackathons-section reveal-section ${isVisible ? 'is-visible' : ''}`}
+      className="section dark-anchor-section featured-hackathons-section"
       id="achievements"
       aria-labelledby="achievements-heading"
     >
       <div className="container">
-        <div className="section-header">
-          <div className="achievements-header-row">
-            <div>
-              <span className="section-pretitle section-pretitle--on-dark">Competitive Sprint Record</span>
-              <h2 id="achievements-heading" className="section-title section-title--on-dark">
-                Competitive Hackathons &amp; <em className="editorial-italic editorial-italic--on-dark">Technical Standings.</em>
-              </h2>
-              <p className="section-subtitle section-subtitle--on-dark">
-                Demonstrated performance across national hackathon finals, collegiate startup pitch competitions, and systems engineering challenges.
-              </p>
-
-              <div className="achievement-summary-strip" aria-label="Verified record breakdown">
-                <strong>{totalCount} Verified Records</strong>
-                <span aria-hidden="true"> — </span>
-                <span>{hackCount} Hackathons</span>
-                <span aria-hidden="true"> · </span>
-                <span>{compCount} Competitions</span>
-                <span aria-hidden="true"> · </span>
-                <span>{pitchCount} {pitchCount === 1 ? 'Pitchathon' : 'Pitchathons'}</span>
-                <span aria-hidden="true"> · </span>
-                <span>{summitCount} {summitCount === 1 ? 'Summit' : 'Summits'}</span>
+        <Reveal>
+          <div className="section-header">
+            <div className="achievements-header-row">
+              <div>
+                <span className="section-pretitle section-pretitle--on-dark">COMPETITIONS</span>
+                <h2 id="achievements-heading" className="section-title section-title--on-dark">
+                  Hackathons, Pitchathons &amp; Summits
+                </h2>
+                <p className="section-subtitle section-subtitle--on-dark">
+                  Selected highlights from national hackathons, startup pitch competitions, and global forums.
+                </p>
               </div>
-            </div>
 
-            <div className="achievements-filter-tabs" role="tablist" aria-label="Filter competitive records by category">
+              <div className="achievements-filter-tabs" role="tablist" aria-label="Filter competitive records by category">
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -101,8 +83,9 @@ export const FeaturedHackathons = () => {
                 </button>
               ))}
             </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="achievements-card-grid">
           {displayedRecords.map((entry, idx) => {
@@ -110,83 +93,82 @@ export const FeaturedHackathons = () => {
             const isInteractive = Boolean(thumb?.linkedProject || thumb?.linkedCert);
 
             return (
-              <article
-                key={entry.id}
-                className="achievement-card achievement-card--dark reveal-stagger-item"
-                style={{ '--stagger-idx': idx }}
-              >
-                <div>
-                  {/* 16:9 Evidence Thumbnail */}
-                  {thumb && (
-                    <div className="achievement-thumb-block">
-                      <div
-                        className={`achievement-thumb-frame ${thumb.kind === 'cert-preview' ? 'achievement-thumb-frame--cert' : ''} ${isInteractive ? 'clickable' : ''}`}
-                        onClick={() => handleCardInspect(thumb)}
-                        role={isInteractive ? 'button' : undefined}
-                        tabIndex={isInteractive ? 0 : undefined}
-                        aria-label={isInteractive ? `Inspect ${entry.name} evidence` : undefined}
-                        onKeyDown={(e) => {
-                          if (isInteractive && (e.key === 'Enter' || e.key === ' ')) {
-                            e.preventDefault();
-                            handleCardInspect(thumb);
-                          }
-                        }}
-                      >
-                        {thumb.kind === 'architecture-placeholder' ? (
-                          <ArchitecturePlaceholder project={thumb.linkedProject} compact />
-                        ) : (
-                          <img
-                            src={thumb.src}
-                            alt={thumb.alt}
-                            className={thumb.kind === 'cert-preview' ? 'achievement-thumb-img--contain' : 'achievement-thumb-img--cover'}
-                            loading="lazy"
-                            width="400"
-                            height="225"
-                          />
-                        )}
-                      </div>
-                      <div className="achievement-thumb-caption">{thumb.caption}</div>
-                    </div>
-                  )}
-
-                  <div className="achievement-card-header">
-                    <span className="achievement-type-tag">{entry.type}</span>
-                    <span className="achievement-year-tag">
-                      <IconCalendar size={13} />
-                      <span>{entry.dates || entry.year}</span>
-                    </span>
-                  </div>
-
-                  <h3 className="achievement-event-name">{entry.name}</h3>
-
-                  <div className={`achievement-status-badge ${entry.isHighlight ? 'achievement-status-badge--highlight' : ''}`}>
-                    <IconAward size={15} />
-                    <span>{entry.role}</span>
-                  </div>
-
-                  <div className="achievement-meta-details">
-                    {entry.teamName && (
-                      <div className="achievement-meta-item">
-                        <IconUsers size={14} />
-                        <span>Team: <strong>{entry.teamName}</strong></span>
+              <Reveal key={entry.id} delay={idx * 70}>
+                <article className="achievement-card achievement-card--dark">
+                  <div>
+                    {/* 16:9 Evidence Thumbnail */}
+                    {thumb && (
+                      <div className="achievement-thumb-block">
+                        <div
+                          className={`achievement-thumb-frame ${thumb.kind === 'cert-preview' ? 'achievement-thumb-frame--cert' : ''} ${isInteractive ? 'clickable' : ''}`}
+                          onClick={() => handleCardInspect(thumb)}
+                          role={isInteractive ? 'button' : undefined}
+                          tabIndex={isInteractive ? 0 : undefined}
+                          aria-label={isInteractive ? `Inspect ${entry.name} evidence` : undefined}
+                          onKeyDown={(e) => {
+                            if (isInteractive && (e.key === 'Enter' || e.key === ' ')) {
+                              e.preventDefault();
+                              handleCardInspect(thumb);
+                            }
+                          }}
+                        >
+                          {thumb.kind === 'architecture-placeholder' ? (
+                            <ArchitecturePlaceholder project={thumb.linkedProject} compact />
+                          ) : (
+                            <img
+                              src={thumb.src}
+                              alt={thumb.alt}
+                              className={thumb.kind === 'cert-preview' ? 'achievement-thumb-img--contain' : 'achievement-thumb-img--cover'}
+                              loading="lazy"
+                              decoding="async"
+                              width="400"
+                              height="225"
+                            />
+                          )}
+                        </div>
+                        <div className="achievement-thumb-caption">{thumb.caption}</div>
                       </div>
                     )}
-                    <div className="achievement-organizer-item">{entry.organizer}</div>
+
+                    <div className="achievement-card-header">
+                      <span className="achievement-type-tag">{entry.type}</span>
+                      <span className="achievement-year-tag">
+                        <IconCalendar size={13} />
+                        <span>{entry.dates || entry.year}</span>
+                      </span>
+                    </div>
+
+                    <h3 className="achievement-event-name">{entry.name}</h3>
+
+                    <div className={`achievement-status-badge ${entry.isHighlight ? 'achievement-status-badge--highlight' : ''}`}>
+                      <IconAward size={15} />
+                      <span>{entry.role}</span>
+                    </div>
+
+                    <div className="achievement-meta-details">
+                      {entry.teamName && (
+                        <div className="achievement-meta-item">
+                          <IconUsers size={14} />
+                          <span>Team: <strong>{entry.teamName}</strong></span>
+                        </div>
+                      )}
+                      <div className="achievement-organizer-item">{entry.organizer}</div>
+                    </div>
+
+                    <p className="achievement-narrative-note">{entry.note || entry.description}</p>
                   </div>
 
-                  <p className="achievement-narrative-note">{entry.note || entry.description}</p>
-                </div>
-
-                <div className="achievement-footer-action">
-                  <span className="achievement-verified-indicator">
-                    {entry.hasCertificate ? '✓ Certified Credential' : 'Verified Record'}
-                  </span>
-                  <Link to="/hackathons" className="achievement-details-link">
-                    <span>Full Archive</span>
-                    <IconArrowRight size={13} className="btn-arrow-icon" />
-                  </Link>
-                </div>
-              </article>
+                  <div className="achievement-footer-action">
+                    <span className="achievement-verified-indicator">
+                      {entry.hasCertificate ? '✓ Certified Credential' : 'Verified Record'}
+                    </span>
+                    <Link to="/hackathons" className="achievement-details-link">
+                      <span>Full Archive</span>
+                      <IconArrowRight size={13} className="btn-arrow-icon" />
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
             );
           })}
         </div>
@@ -230,7 +212,7 @@ export const FeaturedHackathons = () => {
             <div className="modal-header">
               <div>
                 <div className="modal-badges-row">
-                  <span className="badge badge-cobalt">{activeCert.badge}</span>
+                  <span className="badge badge-accent">{activeCert.badge}</span>
                   <span className="badge badge-neutral">{activeCert.date}</span>
                 </div>
                 <h3 className="modal-main-title">{activeCert.title}</h3>

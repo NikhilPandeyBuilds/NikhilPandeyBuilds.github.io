@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { certifications } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { Link } from '../router/Router';
+import { Reveal } from '../components/Reveal';
 import { IconFileText, IconExternalLink, IconCheck, IconArrowRight, IconClose } from '../components/Icons';
 
 export const CertificationsPage = () => {
@@ -23,72 +24,76 @@ export const CertificationsPage = () => {
             <span className="breadcrumb-current">Certifications</span>
           </nav>
 
-          <div className="section-header">
-            <span className="section-pretitle">Authentic Credentials ({certifications.length} Documents)</span>
-            <h1 id="certifications-page-heading" className="section-title">
-              Verified Certifications &amp; <em className="editorial-italic">Credentials.</em>
-            </h1>
-            <p className="section-subtitle">
-              Authentic credentials from national hackathons, technical workshops, and case competitions with exact official wording.
-            </p>
-          </div>
+          <Reveal>
+            <div className="section-header">
+              <span className="section-pretitle">CREDENTIALS ({certifications.length})</span>
+              <h1 id="certifications-page-heading" className="section-title">
+                Certifications
+              </h1>
+              <p className="section-subtitle">
+                Verified certificates from hackathons, technical workshops, and national competitions.
+              </p>
+            </div>
+          </Reveal>
 
           <div className="cert-gallery-grid">
-            {certifications.map((cert) => {
+            {certifications.map((cert, idx) => {
               const previewUrl = cert.preview || (cert.fileType === 'image' ? cert.file : null);
 
               return (
-                <div
-                  key={cert.id}
-                  className="cert-gallery-card"
-                  onClick={() => setSelectedCert(cert)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelectedCert(cert);
-                    }
-                  }}
-                  aria-label={`View verified certificate for ${cert.title}`}
-                >
-                  <div>
-                    <div className="cert-card-preview-wrap">
-                      {previewUrl ? (
-                        <img
-                          src={previewUrl}
-                          alt={`Certificate preview for ${cert.title}`}
-                          className="cert-card-preview-img"
-                          loading="lazy"
-                          width="400"
-                          height="300"
-                        />
-                      ) : (
-                        <div className="cert-preview-placeholder">
-                          <IconFileText size={32} />
-                          <span className="cert-placeholder-tag">Verified Document</span>
-                        </div>
-                      )}
+                <Reveal key={cert.id} delay={Math.min(idx * 45, 220)}>
+                  <div
+                    className="cert-gallery-card"
+                    onClick={() => setSelectedCert(cert)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedCert(cert);
+                      }
+                    }}
+                    aria-label={`View verified certificate for ${cert.title}`}
+                  >
+                    <div>
+                      <div className="cert-card-preview-wrap">
+                        {previewUrl ? (
+                          <img
+                            src={previewUrl}
+                            alt={`Certificate preview for ${cert.title}`}
+                            className="cert-card-preview-img"
+                            loading="lazy"
+                            decoding="async"
+                            width="400"
+                            height="300"
+                          />
+                        ) : (
+                          <div className="cert-preview-placeholder">
+                            <IconFileText size={32} />
+                            <span className="cert-placeholder-tag">Verified Document</span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="cert-card-title-row">
+                        <h2 className="cert-card-title">{cert.title}</h2>
+                        <span className="cert-date-label">{cert.date}</span>
+                      </div>
+
+                      <div className="cert-credential-type">{cert.credentialType}</div>
+
+                      <div className="cert-meta-row">{cert.issuer}</div>
                     </div>
 
-                    <div className="cert-card-title-row">
-                      <h2 className="cert-card-title">{cert.title}</h2>
-                      <span className="cert-date-label">{cert.date}</span>
+                    <div className="cert-verified-action">
+                      <span className="cert-badge-status">
+                        <IconCheck size={14} />
+                        <span>Verified</span>
+                      </span>
+                      <span className="btn btn-secondary btn-sm">View Document</span>
                     </div>
-
-                    <div className="cert-credential-type">{cert.credentialType}</div>
-
-                    <div className="cert-meta-row">{cert.issuer}</div>
                   </div>
-
-                  <div className="cert-verified-action">
-                    <span className="cert-badge-status">
-                      <IconCheck size={14} />
-                      <span>Verified</span>
-                    </span>
-                    <span className="btn btn-secondary btn-sm">View Document</span>
-                  </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>
@@ -127,7 +132,7 @@ export const CertificationsPage = () => {
               <div className="modal-header">
                 <div>
                   <div className="modal-badges-row">
-                    <span className="badge badge-cobalt">{selectedCert.badge}</span>
+                    <span className="badge badge-accent">{selectedCert.badge}</span>
                     <span className="badge badge-neutral">{selectedCert.date}</span>
                   </div>
                   <h3 className="modal-main-title">{selectedCert.title}</h3>

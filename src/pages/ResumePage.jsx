@@ -2,6 +2,7 @@ import React from 'react';
 import { resumeData } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { Link } from '../router/Router';
+import { Reveal } from '../components/Reveal';
 import { IconFileText, IconExternalLink, IconArrowRight } from '../components/Icons';
 
 export const ResumePage = () => {
@@ -23,15 +24,17 @@ export const ResumePage = () => {
             <span className="breadcrumb-current">Resume</span>
           </nav>
 
-          <div className="section-header">
-            <span className="section-pretitle">Verified Curriculum Vitae</span>
-            <h1 id="resume-page-heading" className="section-title">
-              Official Resume &amp; <em className="editorial-italic">Academic Summary.</em>
-            </h1>
-            <p className="section-subtitle">
-              Verified second-year B.Tech CSE (AI &amp; ML) student credentials, focus areas, and institutional standing.
-            </p>
-          </div>
+          <Reveal>
+            <div className="section-header">
+              <span className="section-pretitle">RESUME</span>
+              <h1 id="resume-page-heading" className="section-title">
+                Resume &amp; Academic Summary
+              </h1>
+              <p className="section-subtitle">
+                Academic background, project summary, and downloadable PDF resume.
+              </p>
+            </div>
+          </Reveal>
 
           {/* Resume Summary Card */}
           <div className="card-surface resume-card">
@@ -43,7 +46,7 @@ export const ResumePage = () => {
 
               <div className="focus-pills-row">
                 {resumeData.focusAreas.map((area, idx) => (
-                  <span key={idx} className="badge badge-cobalt">
+                  <span key={idx} className="badge badge-accent">
                     {area}
                   </span>
                 ))}
@@ -78,7 +81,7 @@ export const ResumePage = () => {
           <div className="card-surface resume-viewer-card">
             <div className="resume-viewer-topbar">
               <div className="resume-file-meta">
-                <span className="badge badge-cobalt">Document Preview</span>
+                <span className="badge badge-accent">Document Preview</span>
                 <span className="resume-filename">Nikhil_Pandey_Final_A4_Portrait_Resume_v4.pdf</span>
               </div>
               <div className="resume-viewer-actions">

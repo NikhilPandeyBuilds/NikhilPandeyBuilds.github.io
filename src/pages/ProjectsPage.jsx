@@ -3,6 +3,7 @@ import { projects } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { getProjectsJsonLd } from '../utils/seoData';
 import { Link } from '../router/Router';
+import { Reveal } from '../components/Reveal';
 import { ArchitecturePlaceholder } from '../components/ArchitecturePlaceholder';
 import { IconArrowRight, IconExternalLink, IconGithub, IconPlay, IconUsers, IconFileText } from '../components/Icons';
 
@@ -55,15 +56,17 @@ export const ProjectsPage = () => {
             <span className="breadcrumb-current">Projects</span>
           </nav>
 
-          <div className="section-header">
-            <span className="section-pretitle">Verified Public Portfolio ({projects.length} Projects)</span>
-            <h1 id="projects-page-heading" className="section-title">
-              Engineering Projects &amp; <em className="editorial-italic">Systems Archive.</em>
-            </h1>
-            <p className="section-subtitle">
-              Full inventory of public projects, live UI prototypes, and documented system architectures across AI/ML, full-stack platforms, and concurrent systems.
-            </p>
-          </div>
+          <Reveal>
+            <div className="section-header">
+              <span className="section-pretitle">PROJECTS ({projects.length})</span>
+              <h1 id="projects-page-heading" className="section-title">
+                Projects
+              </h1>
+              <p className="section-subtitle">
+                Full archive of software builds, live prototypes, and system architectures across AI/ML, full-stack platforms, and concurrent systems.
+              </p>
+            </div>
+          </Reveal>
 
           {/* Category Filter Controls */}
           <div className="projects-filter-bar" role="tablist" aria-label="Filter projects by domain">
@@ -83,82 +86,84 @@ export const ProjectsPage = () => {
 
           {/* Project Cards Grid */}
           <div className="projects-showcase-grid">
-            {filteredProjects.map((project) => {
+            {filteredProjects.map((project, idx) => {
               const hasSlides = project.presentation?.slides?.length > 0;
-              const previewImage = hasSlides ? project.presentation.slides[0].image : null;
+              const previewImage = project.thumbnail || (hasSlides ? project.presentation.slides[0].image : null);
 
               return (
-                <article key={project.id} className="card-surface project-showcase-card">
-                  <div
-                    className="project-card-image-wrap"
-                    onClick={() => setActiveModalProject(project)}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Open details and architecture for ${project.title}`}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setActiveModalProject(project);
-                      }
-                    }}
-                  >
-                    {previewImage ? (
-                      <img
-                        src={previewImage}
-                        alt={`${project.title} presentation preview`}
-                        className="project-card-preview-img"
-                        loading="lazy"
-                        width="400"
-                        height="225"
-                      />
-                    ) : (
-                      <ArchitecturePlaceholder project={project} />
-                    )}
-                  </div>
-
-                  <div className="project-card-body">
-                    <div className="project-meta-row">
-                      <span className="badge badge-cobalt">{project.badge}</span>
-                      <span className="badge badge-status">
-                        {project.developmentStatus || project.status}
-                      </span>
-                      <span className="badge badge-neutral">
-                        <IconUsers size={12} />
-                        <span>{project.team}</span>
-                      </span>
-                    </div>
-
-                    <h2
-                      className="project-card-title"
+                <Reveal key={project.id} delay={Math.min(idx * 45, 220)}>
+                  <article className="card-surface project-showcase-card">
+                    <div
+                      className="project-card-image-wrap"
                       onClick={() => setActiveModalProject(project)}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Open details and architecture for ${project.title}`}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setActiveModalProject(project);
+                        }
+                      }}
                     >
-                      {project.title}
-                    </h2>
-                    <p className="project-card-subtitle">{project.subtitle}</p>
-                    <p className="project-card-problem">{project.problem}</p>
-
-                    <div className="project-tech-tags">
-                      {project.technologies.slice(0, 4).map((tech, idx) => (
-                        <span key={idx} className="tech-pill-item">
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 4 && (
-                        <span className="tech-pill-item tech-pill-more">
-                          +{project.technologies.length - 4} more
-                        </span>
+                      {previewImage ? (
+                        <img
+                          src={previewImage}
+                          alt={`${project.title} presentation preview`}
+                          className="project-card-preview-img"
+                          loading="lazy"
+                          decoding="async"
+                          width="400"
+                          height="250"
+                        />
+                      ) : (
+                        <ArchitecturePlaceholder project={project} />
                       )}
                     </div>
 
-                    <div className="project-card-actions">
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
+                    <div className="project-card-body">
+                      <div className="project-meta-row">
+                        <span className="badge badge-accent">{project.badge}</span>
+                        <span className="badge badge-status">
+                          {project.developmentStatus || project.status}
+                        </span>
+                        <span className="badge badge-neutral">
+                          <IconUsers size={12} />
+                          <span>{project.team}</span>
+                        </span>
+                      </div>
+
+                      <h2
+                        className="project-card-title"
                         onClick={() => setActiveModalProject(project)}
                       >
-                        <span>Deep Dive Case Study</span>
-                        <IconArrowRight size={14} className="btn-arrow-icon" />
-                      </button>
+                        {project.title}
+                      </h2>
+                      <p className="project-card-subtitle">{project.subtitle}</p>
+                      <p className="project-card-problem">{project.problem}</p>
+
+                      <div className="project-tech-tags">
+                        {project.technologies.slice(0, 3).map((tech, tIdx) => (
+                          <span key={tIdx} className="tech-pill-item">
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > 3 && (
+                          <span className="tech-pill-item tech-pill-more">
+                            +{project.technologies.length - 3}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="project-card-actions">
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => setActiveModalProject(project)}
+                        >
+                          <span>Case Study</span>
+                          <IconArrowRight size={14} className="btn-arrow-icon" />
+                        </button>
 
                       <div className="project-external-links">
                         {project.liveUrl && (
@@ -215,7 +220,8 @@ export const ProjectsPage = () => {
                       </div>
                     </div>
                   </div>
-                </article>
+                  </article>
+                </Reveal>
               );
             })}
           </div>

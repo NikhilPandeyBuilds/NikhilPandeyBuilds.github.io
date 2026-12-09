@@ -2,6 +2,7 @@ import React from 'react';
 import { aboutNarrative, achievements, eventsAndInitiatives, personalData } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { Link } from '../router/Router';
+import { Reveal } from '../components/Reveal';
 import {
   IconShield,
   IconAward,
@@ -50,15 +51,17 @@ export const ExperiencePage = () => {
             <span className="breadcrumb-current">Experience</span>
           </nav>
 
-          <div className="section-header">
-            <span className="section-pretitle">Institutional Responsibility</span>
-            <h1 id="experience-page-heading" className="section-title">
-              Experience &amp; <em className="editorial-italic">Collegiate Leadership.</em>
-            </h1>
-            <p className="section-subtitle">
-              Verified student chapter leadership, department governance, and organizing team responsibilities at Lokmanya Tilak College of Engineering.
-            </p>
-          </div>
+          <Reveal>
+            <div className="section-header">
+              <span className="section-pretitle">EXPERIENCE</span>
+              <h1 id="experience-page-heading" className="section-title">
+                Experience &amp; Leadership
+              </h1>
+              <p className="section-subtitle">
+                Student chapter roles, event coordination, and collegiate initiatives at Lokmanya Tilak College of Engineering.
+              </p>
+            </div>
+          </Reveal>
 
           {/* Leadership Positions Grid */}
           <div className="leadership-editorial-list" style={{ marginBottom: '4rem' }}>
@@ -94,7 +97,7 @@ export const ExperiencePage = () => {
                     <div className="dimension-icon-wrap" aria-hidden="true">
                       {getAchievementIcon(item.icon)}
                     </div>
-                    <span className={`badge ${item.badge.includes('Award') ? 'badge-red' : 'badge-cobalt'}`}>
+                    <span className={`badge ${item.badge.includes('Award') ? 'badge-status' : 'badge-accent'}`}>
                       {item.badge}
                     </span>
                   </div>
@@ -121,7 +124,7 @@ export const ExperiencePage = () => {
                   <div className="leadership-card-top-row" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
                     <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
                       <span className="badge badge-neutral">{evt.category}</span>
-                      {evt.role && <span className="badge badge-cobalt">{evt.role}</span>}
+                      {evt.role && <span className="badge badge-accent">{evt.role}</span>}
                     </div>
                     <span className="leadership-period-label">{evt.date}</span>
                   </div>
@@ -164,7 +167,7 @@ export const ExperiencePage = () => {
             {personalData.ongoingLearning.map((course) => (
               <div key={course.id} className="card-surface course-progress-card">
                 <div className="course-badges-row">
-                  <span className="badge badge-red">{course.status}</span>
+                  <span className="badge badge-accent">{course.status}</span>
                   <span className="badge badge-neutral">{course.type}</span>
                 </div>
                 <h3 className="course-title">{course.title}</h3>

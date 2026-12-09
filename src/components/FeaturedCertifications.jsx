@@ -1,17 +1,14 @@
 import React, { useState } from 'react';
 import { certifications } from '../data/siteData';
 import { Link } from '../router/Router';
-import { useReveal } from '../hooks/useReveal';
+import { Reveal } from './Reveal';
 import { IconCheck, IconArrowRight, IconClose, IconExternalLink, IconFileText } from './Icons';
 
 /**
- * FeaturedCertifications — Section 04: Verified Credentials (Light Surface)
- * Displays crisp, uncropped object-fit: contain certificate previews inside clean padded frames.
- * Opening "View Document" renders a crisp light-surface modal with full-resolution preview & raw file link.
+ * FeaturedCertifications — Section 04: Certifications (Light Surface)
  */
 export const FeaturedCertifications = () => {
   const [selectedCert, setSelectedCert] = useState(null);
-  const [sectionRef, isVisible] = useReveal();
 
   const featuredIds = ['cert-gibc-v2', 'cert-gaia-earthgeeks', 'cert-wcc-forge', 'cert-hackathon-360'];
   const featured = featuredIds
@@ -20,79 +17,81 @@ export const FeaturedCertifications = () => {
 
   return (
     <section
-      ref={sectionRef}
-      className={`section featured-certifications-section reveal-section ${isVisible ? 'is-visible' : ''}`}
+      className="section featured-certifications-section"
       id="featured-certifications"
       aria-labelledby="featured-certifications-heading"
     >
       <div className="container">
-        <div className="section-header">
-          <span className="section-pretitle">Verified Credentials</span>
-          <h2 id="featured-certifications-heading" className="section-title">
-            Key Certifications &amp; <em className="editorial-italic">Credentials.</em>
-          </h2>
-          <p className="section-subtitle">
-            Authentic, verified certificates from national hackathons, technical workshops, and competitive challenges.
-          </p>
-        </div>
+        <Reveal>
+          <div className="section-header">
+            <span className="section-pretitle">CREDENTIALS</span>
+            <h2 id="featured-certifications-heading" className="section-title">
+              Certifications
+            </h2>
+            <p className="section-subtitle">
+              Verified certificates from hackathons, technical workshops, and national competitions.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="cert-gallery-grid">
           {featured.map((cert, idx) => {
             const previewUrl = cert.preview || (cert.fileType === 'image' ? cert.file : null);
 
             return (
-              <div
-                key={cert.id}
-                className="cert-gallery-card reveal-stagger-item"
-                style={{ '--stagger-idx': idx }}
-                onClick={() => setSelectedCert(cert)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedCert(cert);
-                  }
-                }}
-                aria-label={`View verified certificate for ${cert.title}`}
-              >
-                <div>
-                  <div className="cert-card-preview-wrap">
-                    {previewUrl ? (
-                      <img
-                        src={previewUrl}
-                        alt={`Certificate preview for ${cert.title}`}
-                        className="cert-card-preview-img"
-                        loading="lazy"
-                        width="400"
-                        height="300"
-                      />
-                    ) : (
-                      <div className="cert-preview-placeholder">
-                        <IconFileText size={32} />
-                        <span className="cert-placeholder-tag">Verified Document</span>
-                      </div>
-                    )}
+              <Reveal key={cert.id} delay={idx * 60}>
+                <div
+                  className="cert-gallery-card"
+                  onClick={() => setSelectedCert(cert)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedCert(cert);
+                    }
+                  }}
+                  aria-label={`View verified certificate for ${cert.title}`}
+                >
+                  <div>
+                    <div className="cert-card-preview-wrap">
+                      {previewUrl ? (
+                        <img
+                          src={previewUrl}
+                          alt={`Certificate preview for ${cert.title}`}
+                          className="cert-card-preview-img"
+                          loading="lazy"
+                          decoding="async"
+                          width="400"
+                          height="300"
+                        />
+                      ) : (
+                        <div className="cert-preview-placeholder">
+                          <IconFileText size={32} />
+                          <span className="cert-placeholder-tag">Verified Document</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="cert-card-title-row">
+                      <h4 className="cert-card-title">{cert.title}</h4>
+                      <span className="cert-date-label">{cert.date}</span>
+                    </div>
+
+                    <div className="cert-credential-type">{cert.credentialType}</div>
+
+                    <div className="cert-meta-row">{cert.issuer}</div>
                   </div>
 
-                  <div className="cert-card-title-row">
-                    <h4 className="cert-card-title">{cert.title}</h4>
-                    <span className="cert-date-label">{cert.date}</span>
+                  <div className="cert-verified-action">
+                    <span className="cert-badge-status">
+                      <IconCheck size={14} />
+                      <span>Verified</span>
+                    </span>
+                    <span className="btn btn-secondary btn-sm">View Document</span>
                   </div>
-
-                  <div className="cert-credential-type">{cert.credentialType}</div>
-
-                  <div className="cert-meta-row">{cert.issuer}</div>
                 </div>
-
-                <div className="cert-verified-action">
-                  <span className="cert-badge-status">
-                    <IconCheck size={14} />
-                    <span>Verified</span>
-                  </span>
-                  <span className="btn btn-secondary btn-sm">View Document</span>
-                </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>
@@ -122,7 +121,7 @@ export const FeaturedCertifications = () => {
             <div className="modal-header">
               <div>
                 <div className="modal-badges-row">
-                  <span className="badge badge-cobalt">{selectedCert.badge}</span>
+                  <span className="badge badge-accent">{selectedCert.badge}</span>
                   <span className="badge badge-neutral">{selectedCert.date}</span>
                 </div>
                 <h3 className="modal-main-title">{selectedCert.title}</h3>

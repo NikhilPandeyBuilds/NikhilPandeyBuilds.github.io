@@ -2,6 +2,7 @@ import React from 'react';
 import { technicalSkills } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { Link } from '../router/Router';
+import { Reveal } from '../components/Reveal';
 import { IconCpu, IconArrowRight } from '../components/Icons';
 
 export const SkillsPage = () => {
@@ -21,30 +22,34 @@ export const SkillsPage = () => {
             <span className="breadcrumb-current">Skills</span>
           </nav>
 
-          <div className="section-header">
-            <span className="section-pretitle">Capabilities &amp; Learning</span>
-            <h1 id="skills-page-heading" className="section-title">
-              Technical Skills &amp; <em className="editorial-italic">Focus Areas.</em>
-            </h1>
-            <p className="section-subtitle">
-              Grounded inventory of active engineering capabilities and areas under active coursework and system development.
-            </p>
-          </div>
+          <Reveal>
+            <div className="section-header">
+              <span className="section-pretitle">SKILLS</span>
+              <h1 id="skills-page-heading" className="section-title">
+                Skills &amp; Focus Areas
+              </h1>
+              <p className="section-subtitle">
+                Languages, frameworks, and tools used across systems projects, full-stack builds, and ongoing coursework.
+              </p>
+            </div>
+          </Reveal>
 
           <div className="skills-container">
             {/* Categorized Skills Grid */}
             <div className="skills-categories-grid">
               {technicalSkills.categories.map((cat, idx) => (
-                <div key={idx} className="card-surface skill-category-card">
-                  <h2 className="skill-category-title">{cat.name}</h2>
-                  <div className="skill-tags-list">
-                    {cat.skills.map((skill, sIdx) => (
-                      <span key={sIdx} className="skill-tag-pill">
-                        {skill}
-                      </span>
-                    ))}
+                <Reveal key={idx} delay={Math.min(idx * 50, 200)}>
+                  <div className="card-surface skill-category-card">
+                    <h2 className="skill-category-title">{cat.name}</h2>
+                    <div className="skill-tags-list">
+                      {cat.skills.map((skill, sIdx) => (
+                        <span key={sIdx} className="skill-tag-pill">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
 

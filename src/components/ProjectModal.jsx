@@ -63,7 +63,7 @@ export const ProjectModal = ({ project, onClose }) => {
         <div className="modal-header project-modal-header">
           <div style={{ flex: 1 }}>
             <div className="modal-badges-row">
-              <span className="badge badge-cobalt">{project.badge}</span>
+              <span className="badge badge-accent">{project.badge}</span>
               <span className="badge badge-neutral">
                 <IconUsers size={12} />
                 <span>{project.team}</span>
@@ -162,12 +162,12 @@ export const ProjectModal = ({ project, onClose }) => {
           {activeTab === 'overview' && (
             <div className="modal-tab-stack">
               <div className="modal-content-box">
-                <h3 className="modal-subheading modal-subheading--problem">The Core Problem</h3>
+                <h3 className="modal-subheading modal-subheading--accent">The Core Problem</h3>
                 <p className="modal-body-text">{project.problem}</p>
               </div>
 
               <div className="modal-content-box">
-                <h3 className="modal-subheading modal-subheading--solution">Proposed Solution</h3>
+                <h3 className="modal-subheading modal-subheading--accent">Proposed Solution</h3>
                 <p className="modal-body-text">{project.solution}</p>
               </div>
 
@@ -215,7 +215,7 @@ export const ProjectModal = ({ project, onClose }) => {
 
               <div className="modal-content-box">
                 <div className="modal-arch-heading-row">
-                  <IconLayers size={20} style={{ color: 'var(--accent-blue)' }} />
+                  <IconLayers size={20} style={{ color: 'var(--accent)' }} />
                   <h3 className="modal-subheading" style={{ margin: 0 }}>
                     {project.architecture.overview}
                   </h3>
@@ -244,7 +244,7 @@ export const ProjectModal = ({ project, onClose }) => {
           {activeTab === 'team' && (
             <div className="modal-tab-stack">
               <div className="modal-content-box">
-                <h3 className="modal-subheading modal-subheading--solution">Team &amp; Contribution Attribution</h3>
+                <h3 className="modal-subheading modal-subheading--accent">Team &amp; Contribution Attribution</h3>
                 <p className="modal-body-text" style={{ marginBottom: '1.25rem' }}>
                   In accordance with portfolio integrity principles, all projects distinguish between individual authorship and team collaborations.
                 </p>
@@ -277,7 +277,7 @@ export const ProjectModal = ({ project, onClose }) => {
                   <span className="slide-counter-text">
                     Slide <strong>{selectedSlideIndex + 1}</strong> of <strong>{project.presentation.slides.length}</strong>
                   </span>
-                  <span className="badge badge-cobalt">
+                  <span className="badge badge-accent">
                     {project.presentation.type || 'Presentation Deck'}
                   </span>
                 </div>
