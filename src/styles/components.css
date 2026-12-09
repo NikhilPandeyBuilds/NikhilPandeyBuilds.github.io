@@ -1,6 +1,6 @@
 /* ==========================================================================
    COMPONENTS & DEDICATED PAGE LAYOUTS
-   Crisp Pure-White Editorial System (#FFFFFF / #F2F4F7)
+   Balanced Neo-Brutalist Editorial System (#FFFFFF Cards + Expressive Hero)
    ========================================================================== */
 
 /* 1. Navigation, Reading Progress Bar & Mobile Drawer
@@ -9,19 +9,17 @@
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  border-bottom: var(--border-ink);
 }
 
 .navbar-progress-bar {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: 2px;
-  background-color: var(--accent);
+  bottom: -2px;
+  height: 2.5px;
+  background-color: var(--accent-cobalt);
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
@@ -32,7 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 4.35rem;
+  height: 4.5rem;
   gap: 1.5rem;
 }
 
@@ -41,9 +39,9 @@
   align-items: center;
   gap: 0.65rem;
   font-weight: 800;
-  font-size: 1.05rem;
-  color: var(--text-primary);
-  letter-spacing: -0.025em;
+  font-size: 1.08rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
   flex-shrink: 0;
 }
 
@@ -54,11 +52,31 @@
   width: 2.05rem;
   height: 2.05rem;
   border-radius: var(--radius-xs);
-  background-color: var(--text-primary);
-  color: var(--bg-primary);
+  background-color: var(--ink);
+  color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
+}
+
+.brand-sticker-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  background-color: var(--accent-yellow);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-xs);
+  transform: rotate(-2deg);
+  transition: transform var(--transition-fast);
+}
+
+.brand-link:hover .brand-sticker-badge {
+  transform: rotate(0deg) scale(1.04);
 }
 
 .nav-links-desktop {
@@ -103,15 +121,21 @@
   margin-left: 0.35rem;
   padding: 0.45rem 1rem !important;
   font-size: 0.84rem !important;
+  box-shadow: var(--shadow-brutal-sm) !important;
+}
+
+.nav-cta-btn:hover {
+  box-shadow: var(--shadow-brutal) !important;
 }
 
 .mobile-menu-btn {
   display: none;
   background: #FFFFFF;
-  border: 1px solid var(--border-medium);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-brutal-sm);
   border-radius: var(--radius-xs);
   padding: 0.4rem;
-  color: var(--text-primary);
+  color: var(--ink);
   cursor: pointer;
 }
 
@@ -190,132 +214,169 @@
   border-left: 3px solid var(--accent);
 }
 
-/* 2. Hero Section
+/* 2. Bold Neo-Brutalist Hero Section (Graph-Paper Grid + Stickers)
    ========================================================================== */
 .hero-section {
-  background-color: var(--bg-primary);
   padding-top: 3.75rem;
-  padding-bottom: 4.75rem;
-  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 5rem;
+  border-bottom: var(--border-ink);
+  overflow-x: clip;
 }
 
 .hero-editorial-layout {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 4rem;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 3.75rem;
   align-items: center;
 }
 
 @media (max-width: 960px) {
   .hero-editorial-layout {
     grid-template-columns: 1fr;
-    gap: 2.75rem;
+    gap: 3.25rem;
   }
 }
 
 .hero-editorial-content {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
-.hero-editorial-name {
-  font-size: clamp(2.85rem, 5.4vw, 4.35rem);
-  font-weight: 800;
-  color: var(--text-primary);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  margin-bottom: 0.75rem;
-}
-
-.hero-professional-positioning {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.55rem;
+.hero-edu-sticker {
+  display: inline-block;
   font-family: var(--font-mono);
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--accent-yellow);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-brutal-sm);
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-xs);
+  transform: rotate(-1deg);
+  margin-bottom: 1.4rem;
+  line-height: 1.4;
+}
+
+.hero-statement-h1 {
+  font-size: clamp(2.45rem, 4.9vw, 3.8rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   margin-bottom: 1.35rem;
 }
 
-.positioning-dot {
-  color: var(--accent);
-  font-weight: 800;
+.hero-marker-wrap {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
 }
 
-.positioning-highlight {
-  color: var(--text-primary);
+.hero-marker-svg {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -4px;
+  width: calc(100% + 4px);
+  height: 11px;
+  pointer-events: none;
+  z-index: -1;
 }
 
-.hero-headline-statement {
-  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
-  color: var(--text-primary);
-  line-height: 1.3;
-  margin-bottom: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+.hero-marker-coral-hl {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
 }
 
 .hero-introductory-text {
-  font-size: 1.02rem;
+  font-size: 1.03rem;
   color: var(--text-secondary);
   line-height: 1.7;
-  margin-bottom: 1.15rem;
-  max-width: 600px;
+  margin-bottom: 1.35rem;
+  max-width: 54ch;
 }
 
-.hero-education-text {
-  font-size: 0.94rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  margin-bottom: 1.85rem;
-  max-width: 600px;
+.hero-sticker-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-pill-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.3rem 0.72rem;
+  border: var(--border-ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  border-radius: var(--radius-xs);
+  color: var(--ink);
+  transition: transform var(--transition-fast);
+}
+
+.hero-pill-sticker:hover {
+  transform: scale(1.04) translateY(-1px);
+}
+
+.hero-pill--emerald {
+  background-color: rgba(16, 185, 129, 0.22);
+}
+
+.hero-pill--yellow {
+  background-color: var(--accent-yellow);
+}
+
+.hero-pill--violet {
+  background-color: var(--accent-violet);
+  color: #FFFFFF;
 }
 
 .hero-action-row {
   display: flex;
-  gap: 0.8rem;
+  gap: 0.85rem;
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 1.85rem;
 }
 
-.hero-verified-channels {
-  display: flex;
-  align-items: center;
-  gap: 1.35rem;
-  flex-wrap: wrap;
-}
-
-.hero-channel-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  transition: color var(--transition-fast);
-}
-
-.hero-channel-link:hover {
-  color: var(--accent);
-}
-
+/* Portrait Stage + Sticker Framing + Floating Badges */
 .hero-editorial-portrait-col {
   display: flex;
   justify-content: center;
+  padding-inline: 1.25rem;
 }
 
-.hero-prominent-portrait-frame {
+.hero-sticker-portrait-stage {
+  position: relative;
   width: 100%;
-  max-width: 390px;
+  max-width: 370px;
+  padding: 0.75rem;
+}
+
+.hero-sticker-portrait-frame {
+  width: 100%;
   aspect-ratio: 4 / 5;
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-lg);
-  background-color: var(--bg-secondary);
+  border: 2.5px solid var(--ink);
+  outline: 8px solid #FFFFFF;
+  outline-offset: -10px;
+  background-color: #FFFFFF;
+  padding: 8px;
+  box-shadow: 8px 8px 0px var(--ink);
+  transform: rotate(1.5deg);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.hero-sticker-portrait-stage:hover .hero-sticker-portrait-frame {
+  transform: rotate(0deg);
+  box-shadow: 10px 10px 0px var(--ink);
 }
 
 .hero-prominent-portrait-img {
@@ -323,13 +384,133 @@
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
 }
 
-/* 3. Key Projects Section (Strict 3-Card Row on Desktop & Compact Sizing)
+.hero-float-sticker {
+  position: absolute;
+  z-index: 4;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.36rem 0.78rem;
+  border: var(--border-ink);
+  box-shadow: var(--shadow-brutal-sm);
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+  user-select: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hero-float-sticker:hover {
+  transform: scale(1.06) rotate(0deg) !important;
+  box-shadow: var(--shadow-brutal);
+  z-index: 6;
+}
+
+.hero-sticker--greeting {
+  top: -8px;
+  right: -14px;
+  background-color: #FFFFFF;
+  color: var(--ink);
+  transform: rotate(3deg);
+}
+
+.hero-sticker--ltce {
+  top: 10px;
+  left: -20px;
+  background-color: var(--accent-yellow);
+  color: var(--ink);
+  transform: rotate(-4deg);
+}
+
+.hero-sticker--ml {
+  top: 26%;
+  right: -24px;
+  background-color: var(--accent-emerald);
+  color: var(--ink);
+  transform: rotate(4deg);
+}
+
+.hero-sticker--builder {
+  top: 44%;
+  left: -28px;
+  background-color: var(--accent-cobalt);
+  color: #FFFFFF;
+  transform: rotate(-3deg);
+}
+
+.hero-sticker--stack {
+  bottom: 15%;
+  right: -22px;
+  background-color: var(--accent-violet);
+  color: #FFFFFF;
+  transform: rotate(-2.5deg);
+}
+
+.hero-sticker--fastapi {
+  bottom: -6px;
+  left: -14px;
+  background-color: var(--accent-coral);
+  color: #FFFFFF;
+  transform: rotate(3deg);
+}
+
+.hero-spark-accent {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-spark--top {
+  top: -18px;
+  left: 26%;
+}
+
+.hero-spark--mid-right {
+  bottom: 34%;
+  right: -28px;
+}
+
+.hero-spark--bottom-right {
+  bottom: -14px;
+  right: 18%;
+}
+
+@media (max-width: 640px) {
+  .hero-sticker-portrait-stage {
+    max-width: 300px;
+  }
+  .hero-float-sticker {
+    font-size: 0.66rem;
+    padding: 0.28rem 0.56rem;
+  }
+  .hero-sticker--ltce {
+    left: -8px;
+  }
+  .hero-sticker--greeting {
+    right: -6px;
+  }
+  .hero-sticker--ml {
+    right: -10px;
+  }
+  .hero-sticker--builder {
+    left: -10px;
+  }
+  .hero-sticker--stack {
+    right: -10px;
+  }
+  .hero-sticker--fastapi {
+    left: -6px;
+  }
+}
+
+/* 3. Projects Section (Strict 3-Card Crisp White Grid)
    ========================================================================== */
 .key-projects-section {
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+  border-bottom: var(--border-subtle);
 }
 
 .key-projects-3col-grid {
@@ -347,33 +528,33 @@
 
 .featured-project-card,
 .project-showcase-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  border: var(--border-ink);
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  height: 100%;
+  box-shadow: var(--shadow-brutal);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .featured-project-card:hover,
 .project-showcase-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--text-primary);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-brutal-hover);
 }
 
 .project-image-container,
 .project-card-image-wrap {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  max-height: 200px;
+  aspect-ratio: 16 / 9;
+  max-height: 205px;
   overflow: hidden;
-  background: linear-gradient(90deg, var(--bg-secondary) 25%, #F8F9FA 50%, var(--bg-secondary) 75%);
+  background: linear-gradient(90deg, #FAFAFA 25%, #F0F0F2 50%, #FAFAFA 75%);
   background-size: 200% 100%;
   animation: shimmer 1.8s infinite linear;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1.5px solid var(--ink);
   cursor: pointer;
 }
 
@@ -388,7 +569,7 @@
 
 .featured-project-card:hover .project-screenshot-img,
 .project-showcase-card:hover .project-card-preview-img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .project-card-details,
@@ -406,32 +587,34 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.6rem;
 }
 
 .project-category-badge {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  font-weight: 600;
-  padding: 0.2rem 0.5rem;
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  background-color: var(--accent-yellow);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
   border-radius: var(--radius-xs);
 }
 
 .project-year-badge {
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .project-heading-title,
 .project-card-title {
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.28;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
   margin-bottom: 0.25rem;
   cursor: pointer;
   transition: color var(--transition-fast);
@@ -439,14 +622,14 @@
 
 .project-heading-title:hover,
 .project-card-title:hover {
-  color: var(--accent);
+  color: var(--accent-cobalt);
 }
 
 .project-heading-subtitle,
 .project-card-subtitle {
-  font-size: 0.83rem;
-  color: var(--accent);
-  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--accent-cobalt);
+  font-weight: 700;
   line-height: 1.4;
   margin-bottom: 0.65rem;
 }
@@ -475,10 +658,11 @@
 .tech-pill-item {
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-weight: 600;
   padding: 0.2rem 0.5rem;
-  background-color: var(--bg-secondary);
+  background-color: #FAFAFA;
   color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid #E4E4E7;
   border-radius: var(--radius-xs);
 }
 
@@ -496,7 +680,7 @@
   flex-wrap: wrap;
   gap: 0.45rem;
   padding-top: 0.85rem;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1.5px solid #E4E4E7;
 }
 
 .project-external-links {
@@ -507,24 +691,24 @@
 
 .projects-view-all-row {
   text-align: center;
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
 }
 
-/* 4. Architecture Placeholder Component (Crisp Cool Mist & Ink)
+/* 4. Architecture Placeholder Component (#FFFFFF / #FAFAFA Spec Card)
    ========================================================================== */
 .arch-placeholder {
   width: 100%;
   height: 100%;
   position: relative;
-  background-color: var(--bg-secondary);
+  background-color: #FAFAFA;
   background-image:
-    linear-gradient(to right, rgba(9, 9, 11, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 9, 11, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
   background-size: 20px 20px;
   display: flex;
   flex-direction: column;
   padding: 1rem 1.2rem 1rem 1.4rem;
-  color: var(--text-primary);
+  color: var(--ink);
   overflow: hidden;
 }
 
@@ -533,8 +717,8 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: 4px;
-  background-color: var(--accent);
+  width: 5px;
+  background-color: var(--accent-cobalt);
 }
 
 .arch-placeholder-content {
@@ -555,7 +739,7 @@
 }
 
 .arch-placeholder-badge {
-  color: var(--accent);
+  color: var(--accent-cobalt);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -572,7 +756,7 @@
 .arch-placeholder-title {
   font-size: 1.2rem;
   font-weight: 800;
-  color: var(--text-primary);
+  color: var(--ink);
   line-height: 1.2;
   margin-bottom: 0.2rem;
 }
@@ -580,7 +764,7 @@
 .arch-placeholder-overview {
   font-size: 0.76rem;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
 }
 
@@ -600,18 +784,18 @@
 .arch-layer-chip {
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  font-weight: 600;
+  font-weight: 700;
   background-color: #FFFFFF;
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
   padding: 0.12rem 0.42rem;
   border-radius: 3px;
 }
 
 .arch-layer-arrow {
   font-size: 0.68rem;
-  color: var(--accent);
-  font-weight: 700;
+  color: var(--accent-cobalt);
+  font-weight: 800;
 }
 
 .arch-placeholder-footer {
@@ -639,11 +823,10 @@
   padding: 0.1rem 0.36rem;
 }
 
-/* 5. Hackathons & Pitchathons (Crisp White Band + Light Archive)
+/* 5. Hackathons & Pitchathons (Graph-Grid Band + Pure White Neo-Brutalist Cards)
    ========================================================================== */
 .featured-hackathons-section {
-  background-color: var(--bg-primary);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: var(--border-subtle);
 }
 
 .achievements-header-row {
@@ -656,7 +839,7 @@
 
 .achievements-filter-tabs {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
 }
 
@@ -664,24 +847,25 @@
   padding: 0.42rem 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 600;
-  background-color: var(--bg-card-on-white);
+  font-weight: 700;
+  background-color: #FFFFFF;
   color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
+  border: var(--border-ink);
+  box-shadow: 2px 2px 0px var(--ink);
   border-radius: var(--radius-xs);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .achievement-filter-btn:hover {
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-  background-color: var(--bg-secondary);
+  background-color: var(--accent-yellow);
+  color: var(--ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--ink);
 }
 
 .achievement-filter-btn.active {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--accent-cobalt);
   color: #FFFFFF;
 }
 
@@ -699,23 +883,21 @@
 }
 
 .achievement-card--light {
-  background-color: var(--bg-card-on-white);
-  border: 1px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  border: var(--border-ink);
   border-radius: var(--radius-md);
   padding: 1.35rem;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  box-shadow: var(--shadow-brutal);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .achievement-card--light:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
-  background-color: #FFFFFF;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-brutal-hover);
 }
 
 /* Evidence Thumbnails inside Hackathon Cards */
@@ -728,13 +910,13 @@
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-xs);
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-secondary);
+  border: 1.5px solid var(--ink);
+  background-color: #FAFAFA;
 }
 
 .achievement-thumb-frame--light {
-  border-color: var(--border-subtle);
-  background-color: var(--bg-secondary);
+  border-color: var(--ink);
+  background-color: #FAFAFA;
 }
 
 .achievement-thumb-frame--cert {
@@ -762,7 +944,7 @@
 }
 
 .achievement-thumb-frame.clickable:hover img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .achievement-thumb-caption {
@@ -781,14 +963,19 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.65rem;
 }
 
 .achievement-type-tag {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--accent-yellow);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-xs);
 }
 
 .achievement-year-tag {
@@ -797,25 +984,26 @@
   gap: 0.3rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .achievement-event-name {
   font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.3;
-  margin-bottom: 0.65rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.28;
+  margin-bottom: 0.55rem;
 }
 
 .achievement-status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.25rem 0.65rem;
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  padding: 0.22rem 0.55rem;
+  background-color: #FAFAFA;
+  color: var(--text-secondary);
+  border: 1px solid #E4E4E7;
   border-radius: var(--radius-xs);
   font-weight: 600;
   font-size: 0.78rem;
@@ -823,9 +1011,9 @@
 }
 
 .achievement-status-badge--highlight {
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border-color: var(--accent-border);
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #065F46;
+  border-color: #10B981;
 }
 
 .achievement-meta-details {
@@ -843,7 +1031,7 @@
 }
 
 .achievement-meta-item strong {
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .achievement-organizer-item {
@@ -861,7 +1049,7 @@
 
 .achievement-footer-action {
   padding-top: 0.85rem;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1.5px solid #E4E4E7;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -870,8 +1058,8 @@
 .achievement-verified-indicator {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--accent);
-  font-weight: 600;
+  color: #047857;
+  font-weight: 700;
 }
 
 .achievement-details-link {
@@ -879,13 +1067,12 @@
   align-items: center;
   gap: 0.3rem;
   font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  transition: color var(--transition-fast);
+  font-weight: 700;
+  color: var(--accent-cobalt);
 }
 
 .achievement-details-link:hover {
-  color: var(--accent);
+  text-decoration: underline;
 }
 
 .achievements-cap-notice {
@@ -899,8 +1086,8 @@
   gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--accent-cobalt);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -973,20 +1160,20 @@
 
 .achievement-card {
   padding: 1.35rem;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .achievement-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--text-primary);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-brutal-hover);
 }
 
 .achievement-card--highlight {
-  border-color: var(--accent-border);
+  border-color: var(--ink);
 }
 
 .achievement-card-header {
@@ -1039,11 +1226,11 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-/* 6. Certifications Gallery (Uncropped Contain Framing + Shimmer Placeholder)
+/* 6. Certifications Gallery (Crisp #FFFFFF Neo-Brutalist Cards)
    ========================================================================== */
 .featured-certifications-section {
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+  border-bottom: var(--border-subtle);
 }
 
 .cert-gallery-grid {
@@ -1054,33 +1241,33 @@
 }
 
 .cert-gallery-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  border: var(--border-ink);
   border-radius: var(--radius-md);
   padding: 1.2rem;
+  height: 100%;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  box-shadow: var(--shadow-brutal);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .cert-gallery-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--text-primary);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-brutal-hover);
 }
 
 .cert-card-preview-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: linear-gradient(90deg, var(--bg-secondary) 25%, #F8F9FA 50%, var(--bg-secondary) 75%);
+  background: linear-gradient(90deg, #FAFAFA 25%, #F0F0F2 50%, #FAFAFA 75%);
   background-size: 200% 100%;
   animation: shimmer 1.8s infinite linear;
   padding: 0.45rem;
   border-radius: var(--radius-xs);
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid #E4E4E7;
   margin-bottom: 1rem;
   overflow: hidden;
   display: flex;
@@ -1092,7 +1279,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  box-shadow: 0 2px 8px rgba(9, 9, 11, 0.06);
+  box-shadow: 0 2px 6px rgba(9, 9, 11, 0.08);
   transition: transform 0.4s var(--ease-editorial);
 }
 
@@ -1113,28 +1300,36 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 0.5rem;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 
 .cert-card-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.35;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.32;
 }
 
 .cert-date-label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  font-weight: 600;
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .cert-credential-type {
-  font-size: 0.82rem;
-  color: var(--accent);
-  font-weight: 600;
-  margin-bottom: 0.2rem;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink);
+  background-color: var(--accent-yellow);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  font-weight: 700;
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-xs);
+  margin-bottom: 0.45rem;
 }
 
 .cert-meta-row {
@@ -1145,7 +1340,7 @@
 
 .cert-verified-action {
   padding-top: 0.85rem;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1.5px solid #E4E4E7;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1155,20 +1350,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--accent-emerald);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #047857;
 }
 
 .cert-view-all-row {
   text-align: center;
 }
 
-/* 7. Experience & Leadership (Strict 2x2 Structured Cards)
+/* 7. Experience & Leadership (2x2 Grid + #FFFFFF Neo-Brutalist Cards)
    ========================================================================== */
 .featured-experience-section {
-  background-color: var(--bg-primary);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: var(--border-subtle);
 }
 
 .leadership-editorial-list {
@@ -1185,23 +1380,21 @@
 }
 
 .leadership-editorial-card {
-  background-color: var(--bg-card-on-white);
-  border: 1px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  border: var(--border-ink);
   border-radius: var(--radius-md);
   padding: 1.75rem;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal), background-color var(--transition-normal);
+  box-shadow: var(--shadow-brutal);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .leadership-editorial-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent-border);
-  background-color: #FFFFFF;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-brutal-hover);
 }
 
 .leadership-card-top-row {
@@ -1218,22 +1411,39 @@
   font-size: 0.72rem;
   font-weight: 700;
   padding: 0.24rem 0.6rem;
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
+  background-color: var(--accent-yellow);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
   border-radius: var(--radius-xs);
+}
+
+.leadership-role-badge--cobalt {
+  background-color: var(--accent-cobalt);
+  color: #FFFFFF;
+}
+
+.leadership-role-badge--emerald {
+  background-color: rgba(16, 185, 129, 0.24);
+  color: var(--ink);
+}
+
+.leadership-role-badge--violet {
+  background-color: var(--accent-violet);
+  color: #FFFFFF;
 }
 
 .leadership-period-label {
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .leadership-org-name {
   font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-weight: 800;
+  color: var(--ink);
   letter-spacing: -0.02em;
   margin-bottom: 0.25rem;
 }
@@ -1254,14 +1464,14 @@
 .leadership-verified-footer {
   margin-top: 1.5rem;
   padding-top: 0.9rem;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1.5px solid #E4E4E7;
   display: flex;
   align-items: center;
   gap: 0.42rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--accent);
-  font-weight: 600;
+  color: #047857;
+  font-weight: 700;
   letter-spacing: 0.04em;
 }
 
@@ -1269,19 +1479,19 @@
   text-align: center;
 }
 
-/* 8. Short About / Personal Composition
+/* 8. Short About / Personal Composition (#FFFFFF Band)
    ========================================================================== */
 .about-preview-section {
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+  border-bottom: var(--border-subtle);
 }
 
 .about-preview-card {
   padding: 2.75rem;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  border: var(--border-ink);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-brutal);
   display: grid;
   grid-template-columns: 230px 1fr;
   gap: 3rem;
@@ -1308,8 +1518,8 @@
   height: 240px;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-md);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-brutal);
   margin-bottom: 1rem;
   background-color: var(--bg-secondary);
 }
@@ -1413,19 +1623,18 @@
   flex-wrap: wrap;
 }
 
-/* 9. AskMore Closing Band & Footer (Dark Obsidian Footer)
+/* 9. AskMore Closing Band & Obsidian Footer
    ========================================================================== */
 .contact-closing-section {
-  background-color: var(--bg-primary);
   color: var(--text-primary);
 }
 
 .contact-closing-card {
   padding: 3.5rem 3rem;
-  background-color: var(--bg-card-on-white);
-  border: 1px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  border: var(--border-ink);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-brutal);
   margin-bottom: 2.75rem;
 }
 
@@ -1486,19 +1695,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  color: var(--ink);
+  border: var(--border-ink);
+  box-shadow: 2px 2px 0px var(--ink);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-weight: 600;
-  transition: all var(--transition-fast);
+  font-weight: 700;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .directory-nav-chip:hover {
-  border-color: var(--text-primary);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+  background-color: var(--accent-yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-brutal);
 }
 
 .directory-chip-icon {
@@ -1520,9 +1730,9 @@
 
 /* Global Obsidian Footer */
 .footer-wrapper {
-  background-color: var(--bg-dark);
-  color: var(--text-on-dark);
-  border-top: 1px solid var(--border-dark);
+  background-color: var(--ink);
+  color: #FFFFFF;
+  border-top: var(--border-ink);
   padding-top: 4.25rem;
   padding-bottom: 2.75rem;
 }
@@ -1608,12 +1818,12 @@
 
 .footer-nav-link:hover,
 .footer-channel-link:hover {
-  color: #FFFFFF;
+  color: var(--accent-yellow);
 }
 
 .footer-nav-link:hover {
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--accent-yellow);
   text-underline-offset: 4px;
 }
 
@@ -1692,27 +1902,29 @@
 }
 
 .filter-chip {
-  background-color: var(--bg-card);
+  background-color: #FFFFFF;
   color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
+  border: var(--border-ink);
+  box-shadow: 2px 2px 0px var(--ink);
   border-radius: var(--radius-xs);
-  padding: 0.48rem 0.95rem;
+  padding: 0.46rem 0.95rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .filter-chip:hover {
-  border-color: var(--border-strong);
-  color: var(--text-primary);
+  background-color: var(--accent-yellow);
+  color: var(--ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--ink);
 }
 
 .filter-chip.active {
-  background-color: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--bg-primary);
+  background-color: var(--accent-cobalt);
+  color: #FFFFFF;
 }
 
 .projects-showcase-grid {
@@ -1723,8 +1935,8 @@
 }
 
 .cross-link-banner {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  border: var(--border-ink);
   border-radius: var(--radius-md);
   padding: 1.65rem 2rem;
   display: flex;
@@ -1732,7 +1944,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-brutal);
 }
 
 .cross-link-banner h3 {
@@ -1751,13 +1963,17 @@
   flex-wrap: wrap;
 }
 
-/* About Page Warm Alternating Bands */
+/* Subpage Alternating Graph-Grid Band */
 .about-band-stone {
   background-color: var(--bg-secondary);
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
   border-radius: var(--radius-md);
   padding: 2.5rem;
   margin-bottom: 3rem;
-  border: 1px solid var(--border-subtle);
+  border: var(--border-ink);
 }
 
 @media (max-width: 640px) {

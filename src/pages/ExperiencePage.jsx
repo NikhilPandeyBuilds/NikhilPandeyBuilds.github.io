@@ -66,24 +66,34 @@ export const ExperiencePage = () => {
 
           {/* Leadership Positions Grid (2x2 Structured Cards) */}
           <div className="leadership-editorial-list" style={{ marginBottom: '4rem' }}>
-            {aboutNarrative.leadershipPositions.map((item) => (
-              <div key={item.id} className="leadership-editorial-card">
-                <div>
-                  <div className="leadership-card-top-row">
-                    <span className="leadership-role-badge">{item.role}</span>
-                    <span className="leadership-period-label">{item.period}</span>
+            {aboutNarrative.leadershipPositions.map((item, idx) => {
+              const roleTones = [
+                '',
+                'leadership-role-badge--cobalt',
+                'leadership-role-badge--emerald',
+                'leadership-role-badge--violet',
+              ];
+              return (
+                <div key={item.id} className="leadership-editorial-card">
+                  <div>
+                    <div className="leadership-card-top-row">
+                      <span className={`leadership-role-badge ${roleTones[idx % roleTones.length]}`}>
+                        {item.role}
+                      </span>
+                      <span className="leadership-period-label">{item.period}</span>
+                    </div>
+                    <h2 className="leadership-org-name">{item.organization}</h2>
+                    <div className="leadership-institution-label">{item.institution}</div>
+                    <p className="leadership-description-text">{item.description}</p>
                   </div>
-                  <h2 className="leadership-org-name">{item.organization}</h2>
-                  <div className="leadership-institution-label">{item.institution}</div>
-                  <p className="leadership-description-text">{item.description}</p>
-                </div>
 
-                <div className="leadership-verified-footer">
-                  <IconCheck size={14} />
-                  <span>OFFICIAL APPOINTMENT</span>
+                  <div className="leadership-verified-footer">
+                    <IconCheck size={14} />
+                    <span>OFFICIAL APPOINTMENT</span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Verified Achievements & Distinctions */}

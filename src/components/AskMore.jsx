@@ -31,7 +31,7 @@ export const AskMore = () => {
 
   return (
     <section
-      className="section contact-closing-section"
+      className="section bg-graph-grid contact-closing-section"
       id="contact-closing"
       aria-labelledby="contact-closing-heading"
     >

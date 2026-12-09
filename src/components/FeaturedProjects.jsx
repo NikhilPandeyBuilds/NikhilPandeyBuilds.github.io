@@ -29,7 +29,7 @@ export const FeaturedProjects = () => {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="section-pretitle">WORK</span>
+            <span className="section-pretitle">[01 / WORK]</span>
             <h2 id="featured-projects-heading" className="section-title">
               Projects
             </h2>
@@ -142,7 +142,7 @@ export const FeaturedProjects = () => {
                             title="GitHub Repository"
                           >
                             <IconExternalLink size={13} />
-                            <span>Code</span>
+                            <span>GitHub</span>
                           </a>
                         )}
                       </div>

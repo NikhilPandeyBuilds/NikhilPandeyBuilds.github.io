@@ -146,6 +146,7 @@ export const Navbar = () => {
           <Link to="/" className="brand-link" aria-label="Nikhil Pandey Home" onClick={handleLinkClick}>
             <span className="brand-monogram">NP</span>
             <span>Nikhil Pandey</span>
+            <span className="brand-sticker-badge">BUILDER</span>
           </Link>
 
           {/* Desktop Navigation with Real Crawlable Links */}
@@ -160,8 +161,8 @@ export const Navbar = () => {
                 {link.label}
               </Link>
             ))}
-            <Link to="/contact" className="btn btn-primary nav-cta-btn">
-              Connect
+            <Link to="/resume" className="btn btn-primary nav-cta-btn" title="Official Resume PDF">
+              Résumé
             </Link>
           </nav>
 

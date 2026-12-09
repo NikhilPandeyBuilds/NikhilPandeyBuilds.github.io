@@ -51,7 +51,7 @@ export const FeaturedHackathons = () => {
 
   return (
     <section
-      className="section featured-hackathons-section"
+      className="section bg-graph-grid featured-hackathons-section"
       id="achievements"
       aria-labelledby="achievements-heading"
     >

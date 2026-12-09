@@ -9,10 +9,16 @@ import { IconArrowRight, IconCheck } from './Icons';
  */
 export const FeaturedExperience = () => {
   const leadership = aboutNarrative.leadershipPositions;
+  const roleTones = [
+    '',
+    'leadership-role-badge--cobalt',
+    'leadership-role-badge--emerald',
+    'leadership-role-badge--violet',
+  ];
 
   return (
     <section
-      className="section featured-experience-section"
+      className="section bg-graph-grid featured-experience-section"
       id="featured-experience"
       aria-labelledby="featured-experience-heading"
     >
@@ -35,7 +41,9 @@ export const FeaturedExperience = () => {
               <article className="leadership-editorial-card">
                 <div>
                   <div className="leadership-card-top-row">
-                    <span className="leadership-role-badge">{item.role}</span>
+                    <span className={`leadership-role-badge ${roleTones[idx % roleTones.length]}`}>
+                      {item.role}
+                    </span>
                     <span className="leadership-period-label">{item.period}</span>
                   </div>
 
