@@ -29,9 +29,9 @@ export const FeaturedProjects = () => {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="section-pretitle">PROJECTS</span>
+            <span className="section-pretitle">WORK</span>
             <h2 id="featured-projects-heading" className="section-title">
-              Selected Projects
+              Projects
             </h2>
             <p className="section-subtitle">
               Practical software systems across healthcare monitoring, civic logistics, and automated compliance.

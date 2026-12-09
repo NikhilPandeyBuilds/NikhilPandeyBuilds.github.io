@@ -4,7 +4,7 @@ import { Link } from '../router/Router';
 import { IconArrowUp, IconGithub, IconLinkedin, IconMail } from './Icons';
 
 /**
- * Footer — Global Deep-Navy Editorial Footer
+ * Footer — Global Obsidian Footer
  */
 export const Footer = () => {
   const scrollToTop = () => {
@@ -89,7 +89,7 @@ export const Footer = () => {
 
         <div className="footer-bottom-bar">
           <div>
-            © {new Date().getFullYear()} Nikhil Pandey · Builder · Technologist · TechPreneur
+            © {new Date().getFullYear()} Nikhil Pandey
           </div>
 
           <button

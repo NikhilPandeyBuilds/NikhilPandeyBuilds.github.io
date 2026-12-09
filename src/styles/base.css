@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WARM STONE & INK BASE STYLES
+   CRISP EDITORIAL BASE STYLES
    ========================================================================== */
 
 *,
@@ -122,7 +122,7 @@ textarea {
 }
 
 .section-pretitle--on-dark {
-  color: #EA580C;
+  color: #34D399;
 }
 
 .section-title {
@@ -147,12 +147,6 @@ textarea {
 
 .section-subtitle--on-dark {
   color: var(--text-on-dark-muted);
-}
-
-/* Dark Obsidian Anchor Sections */
-.dark-anchor-section {
-  background-color: var(--bg-dark);
-  color: var(--text-on-dark);
 }
 
 /* Crisp Card Surface */
@@ -195,16 +189,16 @@ textarea {
 
 .btn-primary {
   background-color: var(--text-primary);
-  color: var(--bg-primary);
+  color: #FFFFFF;
   border-color: var(--text-primary);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: #27272A;
+  border-color: #27272A;
   color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(194, 65, 12, 0.22);
+  box-shadow: 0 6px 16px rgba(9, 9, 11, 0.14);
 }
 
 .btn-primary:disabled {
@@ -273,7 +267,7 @@ button:hover .btn-arrow-icon {
 .badge-status {
   background-color: var(--accent-emerald-soft);
   color: var(--accent-emerald);
-  border: 1px solid rgba(21, 128, 61, 0.22);
+  border: 1px solid var(--accent-border);
 }
 
 .badge-neutral {

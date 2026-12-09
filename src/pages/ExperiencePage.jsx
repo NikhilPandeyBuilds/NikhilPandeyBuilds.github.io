@@ -13,6 +13,7 @@ import {
   IconCpu,
   IconArrowRight,
   IconFileText,
+  IconCheck,
 } from '../components/Icons';
 
 export const ExperiencePage = () => {
@@ -63,7 +64,7 @@ export const ExperiencePage = () => {
             </div>
           </Reveal>
 
-          {/* Leadership Positions Grid */}
+          {/* Leadership Positions Grid (2x2 Structured Cards) */}
           <div className="leadership-editorial-list" style={{ marginBottom: '4rem' }}>
             {aboutNarrative.leadershipPositions.map((item) => (
               <div key={item.id} className="leadership-editorial-card">
@@ -76,20 +77,26 @@ export const ExperiencePage = () => {
                   <div className="leadership-institution-label">{item.institution}</div>
                   <p className="leadership-description-text">{item.description}</p>
                 </div>
+
+                <div className="leadership-verified-footer">
+                  <IconCheck size={14} />
+                  <span>OFFICIAL APPOINTMENT</span>
+                </div>
               </div>
             ))}
           </div>
 
           {/* Verified Achievements & Distinctions */}
-          <div className="section-header" style={{ textAlign: 'left', marginBottom: '2rem' }}>
-            <span className="section-pretitle">Verified Accomplishments</span>
-            <h2 className="section-title">Achievements &amp; Distinctions</h2>
-            <p className="section-subtitle" style={{ margin: 0 }}>
-              Competition awards, team finalist distinctions, and student governance appointments.
-            </p>
-          </div>
+          <div className="about-band-stone">
+            <div className="section-header" style={{ textAlign: 'left', marginBottom: '2rem' }}>
+              <span className="section-pretitle">Verified Accomplishments</span>
+              <h2 className="section-title">Achievements &amp; Distinctions</h2>
+              <p className="section-subtitle" style={{ margin: 0 }}>
+                Competition awards, team finalist distinctions, and student governance appointments.
+              </p>
+            </div>
 
-          <div className="experience-achievements-grid">
+            <div className="experience-achievements-grid" style={{ marginBottom: 0 }}>
             {achievements.map((item) => (
               <div key={item.id} className="card-surface experience-distinction-card">
                 <div>
@@ -106,6 +113,7 @@ export const ExperiencePage = () => {
                 <p className="experience-distinction-desc">{item.description}</p>
               </div>
             ))}
+            </div>
           </div>
 
           {/* Events, Summits & Collegiate Technical Initiatives */}

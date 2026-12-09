@@ -9,7 +9,7 @@ import { IconAward, IconUsers, IconArrowRight, IconCalendar, IconClose, IconExte
 const ProjectModal = lazy(() => import('./ProjectModal').then((m) => ({ default: m.ProjectModal })));
 
 /**
- * FeaturedHackathons — Section 03: Hackathons, Pitchathons & Summits (Obsidian Dark Band)
+ * FeaturedHackathons — Section 03: Hackathons, Pitchathons & Summits (Crisp Pure White Band)
  * Displays 3 curated highlight cards by default:
  * 1. Pitchathon 1.0, 2. National Level Hackathon 360° 2.0, 3. GAIA EarthGeeks Summit 2026.
  */
@@ -51,7 +51,7 @@ export const FeaturedHackathons = () => {
 
   return (
     <section
-      className="section dark-anchor-section featured-hackathons-section"
+      className="section featured-hackathons-section"
       id="achievements"
       aria-labelledby="achievements-heading"
     >
@@ -60,11 +60,11 @@ export const FeaturedHackathons = () => {
           <div className="section-header">
             <div className="achievements-header-row">
               <div>
-                <span className="section-pretitle section-pretitle--on-dark">COMPETITIONS</span>
-                <h2 id="achievements-heading" className="section-title section-title--on-dark">
+                <span className="section-pretitle">COMPETITIONS</span>
+                <h2 id="achievements-heading" className="section-title">
                   Hackathons, Pitchathons &amp; Summits
                 </h2>
-                <p className="section-subtitle section-subtitle--on-dark">
+                <p className="section-subtitle">
                   Selected highlights from national hackathons, startup pitch competitions, and global forums.
                 </p>
               </div>
@@ -94,13 +94,13 @@ export const FeaturedHackathons = () => {
 
             return (
               <Reveal key={entry.id} delay={idx * 70}>
-                <article className="achievement-card achievement-card--dark">
+                <article className="achievement-card achievement-card--light">
                   <div>
                     {/* 16:9 Evidence Thumbnail */}
                     {thumb && (
                       <div className="achievement-thumb-block">
                         <div
-                          className={`achievement-thumb-frame ${thumb.kind === 'cert-preview' ? 'achievement-thumb-frame--cert' : ''} ${isInteractive ? 'clickable' : ''}`}
+                          className={`achievement-thumb-frame achievement-thumb-frame--light ${thumb.kind === 'cert-preview' ? 'achievement-thumb-frame--cert' : ''} ${isInteractive ? 'clickable' : ''}`}
                           onClick={() => handleCardInspect(thumb)}
                           role={isInteractive ? 'button' : undefined}
                           tabIndex={isInteractive ? 0 : undefined}
@@ -126,7 +126,7 @@ export const FeaturedHackathons = () => {
                             />
                           )}
                         </div>
-                        <div className="achievement-thumb-caption">{thumb.caption}</div>
+                        <div className="achievement-thumb-caption achievement-thumb-caption--light">{thumb.caption}</div>
                       </div>
                     )}
 
@@ -183,7 +183,7 @@ export const FeaturedHackathons = () => {
         )}
 
         <div className="achievements-view-all-row">
-          <Link to="/hackathons" className="btn btn-on-dark-outline btn-lg">
+          <Link to="/hackathons" className="btn btn-secondary btn-lg">
             <span>View All Competition Records &amp; Placements ({totalCount})</span>
             <IconArrowRight size={16} className="btn-arrow-icon" />
           </Link>

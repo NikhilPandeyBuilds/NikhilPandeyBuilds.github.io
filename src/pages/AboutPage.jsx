@@ -15,6 +15,7 @@ import {
   IconCode,
   IconUsers,
   IconTerminal,
+  IconCheck,
 } from '../components/Icons';
 
 export const AboutPage = () => {
@@ -196,6 +197,11 @@ export const AboutPage = () => {
                     <h3 className="leadership-org-name">{item.organization}</h3>
                     <div className="leadership-institution-label">{item.institution}</div>
                     <p className="leadership-description-text">{item.description}</p>
+                  </div>
+
+                  <div className="leadership-verified-footer">
+                    <IconCheck size={14} />
+                    <span>OFFICIAL APPOINTMENT</span>
                   </div>
                 </div>
               ))}

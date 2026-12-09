@@ -48,7 +48,7 @@ export const FeaturedExperience = () => {
 
                 <div className="leadership-verified-footer">
                   <IconCheck size={14} />
-                  <span>{item.institution}</span>
+                  <span>OFFICIAL APPOINTMENT</span>
                 </div>
               </article>
             </Reveal>
