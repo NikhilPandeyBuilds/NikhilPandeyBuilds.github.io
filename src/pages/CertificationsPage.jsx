@@ -3,6 +3,7 @@ import { certifications } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { Link } from '../router/Router';
 import { Reveal } from '../components/Reveal';
+import { BodyPortal } from '../components/BodyPortal';
 import { IconFileText, IconExternalLink, IconCheck, IconArrowRight, IconClose } from '../components/Icons';
 
 export const CertificationsPage = () => {
@@ -117,8 +118,9 @@ export const CertificationsPage = () => {
 
         {/* Certificate Viewer Modal */}
         {selectedCert && (
-          <div
-            className="modal-overlay modal-backdrop"
+          <BodyPortal>
+            <div
+              className="modal-overlay modal-backdrop"
             onClick={(e) => {
               if (e.target === e.currentTarget) setSelectedCert(null);
             }}
@@ -188,7 +190,8 @@ export const CertificationsPage = () => {
                 </button>
               </div>
             </div>
-          </div>
+            </div>
+          </BodyPortal>
         )}
       </section>
     </>

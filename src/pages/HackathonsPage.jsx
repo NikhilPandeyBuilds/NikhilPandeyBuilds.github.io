@@ -3,6 +3,7 @@ import { achievementCategories, hackathonsTimeline, projects, certifications } f
 import { SEO } from '../components/SEO';
 import { Link } from '../router/Router';
 import { Reveal } from '../components/Reveal';
+import { BodyPortal } from '../components/BodyPortal';
 import { getAchievementThumbnail } from '../utils/achievementThumbnails';
 import { ArchitecturePlaceholder } from '../components/ArchitecturePlaceholder';
 import {
@@ -278,8 +279,9 @@ export const HackathonsPage = () => {
         )}
 
         {activeCert && (
-          <div
-            className="modal-overlay modal-backdrop"
+          <BodyPortal>
+            <div
+              className="modal-overlay modal-backdrop"
             onClick={(e) => {
               if (e.target === e.currentTarget) setActiveCert(null);
             }}
@@ -341,7 +343,8 @@ export const HackathonsPage = () => {
                 </button>
               </div>
             </div>
-          </div>
+            </div>
+          </BodyPortal>
         )}
       </section>
     </>

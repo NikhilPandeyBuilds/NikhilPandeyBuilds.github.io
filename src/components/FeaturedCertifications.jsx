@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { certifications } from '../data/siteData';
 import { Link } from '../router/Router';
 import { Reveal } from './Reveal';
+import { BodyPortal } from './BodyPortal';
 import { IconCheck, IconArrowRight, IconClose, IconExternalLink, IconFileText } from './Icons';
 
 /**
@@ -106,8 +107,9 @@ export const FeaturedCertifications = () => {
 
       {/* Interactive Certificate Viewer Modal */}
       {selectedCert && (
-        <div
-          className="modal-overlay modal-backdrop"
+        <BodyPortal>
+          <div
+            className="modal-overlay modal-backdrop"
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedCert(null);
           }}
@@ -177,7 +179,8 @@ export const FeaturedCertifications = () => {
               </button>
             </div>
           </div>
-        </div>
+          </div>
+        </BodyPortal>
       )}
     </section>
   );

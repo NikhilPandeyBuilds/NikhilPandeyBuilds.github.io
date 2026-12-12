@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from '../router/Router';
 import { ArchitecturePlaceholder } from './ArchitecturePlaceholder';
 import {
@@ -16,20 +17,30 @@ export const ProjectModal = ({ project, onClose }) => {
   const [activeTab, setActiveTab] = useState('overview');
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(0);
 
+  // Reset tab & slide state whenever a different project is opened
   useEffect(() => {
+    setActiveTab('overview');
+    setSelectedSlideIndex(0);
+  }, [project?.id]);
+
+  // Lock body scroll and close on Escape
+  useEffect(() => {
+    if (!project) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         onClose();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow || '';
     };
-  }, [onClose]);
+  }, [project, onClose]);
 
   useEffect(() => {
     if (activeTab !== 'evidence' || !project?.presentation?.slides?.length) return;
@@ -44,9 +55,16 @@ export const ProjectModal = ({ project, onClose }) => {
     return () => window.removeEventListener('keydown', handleSlideNav);
   }, [activeTab, project]);
 
-  if (!project) return null;
+  if (!project || typeof document === 'undefined') return null;
 
-  const hasSlides = Boolean(project.presentation?.slides?.length);
+  const slides = Array.isArray(project.presentation?.slides) ? project.presentation.slides : [];
+  const hasSlides = slides.length > 0;
+  const archLayers = Array.isArray(project.architecture?.layers) ? project.architecture.layers : [];
+  const hasArchitecture = Boolean(project.architecture?.overview || archLayers.length > 0);
+  const hasTeam = Boolean(project.team || project.contribution || project.competition);
+  const techList = Array.isArray(project.technologies) ? project.technologies : [];
+  const highlightsList = Array.isArray(project.highlights) ? project.highlights : [];
+  const currentSlide = slides[selectedSlideIndex] || slides[0];
 
   const handleOverlayClick = (e) => {
     if (e.target === e.currentTarget) {
@@ -54,133 +72,170 @@ export const ProjectModal = ({ project, onClose }) => {
     }
   };
 
-  return (
-    <div className="modal-overlay modal-backdrop" onClick={handleOverlayClick} role="dialog" aria-modal="true">
+  const modalMarkup = (
+    <div
+      className="modal-overlay modal-backdrop"
+      onClick={handleOverlayClick}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
+    >
       <div
-        className="modal-box modal-container project-detail-modal"
+        className="modal-box modal-container project-modal-card project-detail-modal"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
         <div className="modal-header project-modal-header">
-          <div style={{ flex: 1 }}>
+          <div className="project-modal-header-main">
             <div className="modal-badges-row">
-              <span className="badge badge-accent">{project.badge}</span>
-              <span className="badge badge-neutral">
-                <IconUsers size={12} />
-                <span>{project.team}</span>
-              </span>
-              {project.competition && (
+              {project.badge && <span className="badge badge-accent">{project.badge}</span>}
+              {project.team && (
                 <span className="badge badge-neutral">
-                  {project.competition} ({project.year})
+                  <IconUsers size={12} />
+                  <span>{project.team}</span>
                 </span>
               )}
-              <span className="badge badge-status">{project.status}</span>
+              {project.competition && (
+                <span className="badge badge-neutral">
+                  {project.competition}
+                  {project.year ? ` (${project.year})` : ''}
+                </span>
+              )}
+              {project.status && <span className="badge badge-status">{project.status}</span>}
             </div>
-            <h2 className="modal-main-title">{project.title}</h2>
-            <p className="modal-main-subtitle">{project.subtitle}</p>
+            <h2 id="project-modal-title" className="modal-main-title">{project.title}</h2>
+            {project.subtitle && <p className="modal-main-subtitle">{project.subtitle}</p>}
           </div>
-          <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close modal">
+          <button
+            type="button"
+            className="modal-close-btn"
+            onClick={onClose}
+            aria-label="Close modal"
+          >
             <IconClose size={20} />
           </button>
         </div>
 
         {/* Action Quicklinks Bar */}
-        <div className="project-modal-quicklinks">
-          {project.hasVentureDocs && project.ventureDocsUrl && (
-            <Link
-              to={project.ventureDocsUrl}
-              className="btn btn-venture-docs btn-sm"
-              onClick={onClose}
-            >
-              <IconFileText size={14} />
-              <span>Venture Documentation ({project.ventureDocCount || 8} Docs)</span>
-            </Link>
-          )}
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-              <IconExternalLink size={14} />
-              <span>Launch Live MVP</span>
-            </a>
-          )}
-          {project.demoVideoUrl && (
-            <a href={project.demoVideoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
-              <IconPlay size={14} />
-              <span>Watch Demo Video</span>
-            </a>
-          )}
-          {project.githubUrl && (
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
-              <IconGithub size={14} />
-              <span>GitHub Codebase</span>
-            </a>
-          )}
-          {project.presentation?.fileUrl && (
-            <a
-              href={project.presentation.fileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary btn-sm"
-              title={`Open ${project.presentation.filename || 'Presentation'}`}
-            >
-              <IconFileText size={14} />
-              <span>{project.presentation.fileUrl.endsWith('.pdf') ? 'View Pitch Deck (PDF)' : 'Download Deck (PPTX)'}</span>
-            </a>
-          )}
-          {hasSlides && (
-            <span className="badge badge-neutral">
-              <IconFileText size={14} />
-              <span>{project.presentation.slides.length} Presentation Slides</span>
-            </span>
-          )}
-        </div>
+        {(project.hasVentureDocs ||
+          project.liveUrl ||
+          project.demoVideoUrl ||
+          project.githubUrl ||
+          project.presentation?.fileUrl ||
+          hasSlides) && (
+          <div className="project-modal-quicklinks">
+            {project.hasVentureDocs && project.ventureDocsUrl && (
+              <Link
+                to={project.ventureDocsUrl}
+                className="btn btn-venture-docs btn-sm"
+                onClick={onClose}
+              >
+                <IconFileText size={14} />
+                <span>Venture Documentation ({project.ventureDocCount || 8} Docs)</span>
+              </Link>
+            )}
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                <IconExternalLink size={14} />
+                <span>Launch Live MVP</span>
+              </a>
+            )}
+            {project.demoVideoUrl && (
+              <a href={project.demoVideoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                <IconPlay size={14} />
+                <span>Watch Demo Video</span>
+              </a>
+            )}
+            {project.githubUrl && (
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                <IconGithub size={14} />
+                <span>GitHub Codebase</span>
+              </a>
+            )}
+            {project.presentation?.fileUrl && (
+              <a
+                href={project.presentation.fileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary btn-sm"
+                title={`Open ${project.presentation.filename || 'Presentation'}`}
+              >
+                <IconFileText size={14} />
+                <span>{project.presentation.fileUrl.endsWith('.pdf') ? 'View Pitch Deck (PDF)' : 'Download Deck (PPTX)'}</span>
+              </a>
+            )}
+            {hasSlides && (
+              <span className="badge badge-neutral">
+                <IconFileText size={14} />
+                <span>{slides.length} Presentation Slides</span>
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Modal Navigation Tabs */}
-        <div className="project-modal-tabs">
+        <div className="project-modal-tabs" role="tablist" aria-label="Case study sections">
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'overview'}
             className={`modal-tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
             onClick={() => setActiveTab('overview')}
           >
             Problem &amp; Solution
           </button>
-          <button
-            type="button"
-            className={`modal-tab-btn ${activeTab === 'architecture' ? 'active' : ''}`}
-            onClick={() => setActiveTab('architecture')}
-          >
-            System Architecture
-          </button>
-          <button
-            type="button"
-            className={`modal-tab-btn ${activeTab === 'team' ? 'active' : ''}`}
-            onClick={() => setActiveTab('team')}
-          >
-            Team &amp; Attribution
-          </button>
+          {hasArchitecture && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'architecture'}
+              className={`modal-tab-btn ${activeTab === 'architecture' ? 'active' : ''}`}
+              onClick={() => setActiveTab('architecture')}
+            >
+              System Architecture
+            </button>
+          )}
+          {hasTeam && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'team'}
+              className={`modal-tab-btn ${activeTab === 'team' ? 'active' : ''}`}
+              onClick={() => setActiveTab('team')}
+            >
+              Team &amp; Attribution
+            </button>
+          )}
           {hasSlides && (
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === 'evidence'}
               className={`modal-tab-btn ${activeTab === 'evidence' ? 'active' : ''}`}
               onClick={() => setActiveTab('evidence')}
             >
-              Slide Deck Previewer ({project.presentation.slides.length})
+              Slide Deck Previewer ({slides.length})
             </button>
           )}
         </div>
 
-        {/* Tab Content */}
+        {/* Scrollable Modal Body */}
         <div className="modal-body project-modal-body">
           {activeTab === 'overview' && (
             <div className="modal-tab-stack">
-              <div className="modal-content-box">
-                <h3 className="modal-subheading modal-subheading--accent">The Core Problem</h3>
-                <p className="modal-body-text">{project.problem}</p>
-              </div>
+              {project.problem && (
+                <div className="modal-content-box">
+                  <h3 className="modal-subheading modal-subheading--accent">The Core Problem</h3>
+                  <p className="modal-body-text">{project.problem}</p>
+                </div>
+              )}
 
-              <div className="modal-content-box">
-                <h3 className="modal-subheading modal-subheading--accent">Proposed Solution</h3>
-                <p className="modal-body-text">{project.solution}</p>
-              </div>
+              {project.solution && (
+                <div className="modal-content-box">
+                  <h3 className="modal-subheading modal-subheading--accent">Proposed Solution</h3>
+                  <p className="modal-body-text">{project.solution}</p>
+                </div>
+              )}
 
               {project.corePhilosophy && (
                 <div className="modal-content-box modal-philosophy-box">
@@ -189,11 +244,11 @@ export const ProjectModal = ({ project, onClose }) => {
                 </div>
               )}
 
-              {project.highlights && (
+              {highlightsList.length > 0 && (
                 <div>
                   <h4 className="modal-section-label">Key System Highlights</h4>
                   <div className="work-scope-grid">
-                    {project.highlights.map((h, i) => (
+                    {highlightsList.map((h, i) => (
                       <div key={i} className="work-scope-item">
                         <IconCheck size={16} />
                         <span>{h}</span>
@@ -203,20 +258,22 @@ export const ProjectModal = ({ project, onClose }) => {
                 </div>
               )}
 
-              <div>
-                <h4 className="modal-section-label">Technologies &amp; Frameworks</h4>
-                <div className="modal-tech-list">
-                  {project.technologies.map((tech, i) => (
-                    <span key={i} className="tech-pill-item">
-                      {tech}
-                    </span>
-                  ))}
+              {techList.length > 0 && (
+                <div>
+                  <h4 className="modal-section-label">Technologies &amp; Frameworks</h4>
+                  <div className="modal-tech-list">
+                    {techList.map((tech, i) => (
+                      <span key={i} className="tech-pill-item">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           )}
 
-          {activeTab === 'architecture' && (
+          {activeTab === 'architecture' && hasArchitecture && (
             <div className="modal-tab-stack">
               {!hasSlides && (
                 <div className="modal-arch-placeholder-wrap">
@@ -224,35 +281,41 @@ export const ProjectModal = ({ project, onClose }) => {
                 </div>
               )}
 
-              <div className="modal-content-box">
-                <div className="modal-arch-heading-row">
-                  <IconLayers size={20} style={{ color: 'var(--accent)' }} />
-                  <h3 className="modal-subheading" style={{ margin: 0 }}>
-                    {project.architecture.overview}
-                  </h3>
-                </div>
-                <p className="modal-arch-note">
-                  Structured engineering layers ensuring modularity, reliability, and fail-safe execution.
-                </p>
-              </div>
-
-              <div className="architecture-layers-stack">
-                {project.architecture.layers.map((layer, idx) => (
-                  <div key={idx} className="architecture-layer-item">
-                    <div className="layer-badge-col">
-                      <span className="layer-step-num">{idx + 1}</span>
-                    </div>
-                    <div className="layer-content-col">
-                      <h4 className="layer-title">{layer.name}</h4>
-                      <p className="layer-details">{layer.details}</p>
-                    </div>
+              {project.architecture?.overview && (
+                <div className="modal-content-box">
+                  <div className="modal-arch-heading-row">
+                    <IconLayers size={20} style={{ color: 'var(--accent)' }} />
+                    <h3 className="modal-subheading" style={{ margin: 0 }}>
+                      {project.architecture.overview}
+                    </h3>
                   </div>
-                ))}
-              </div>
+                  <p className="modal-arch-note">
+                    {archLayers.length > 0
+                      ? 'Structured engineering layers ensuring modularity, reliability, and fail-safe execution.'
+                      : 'Detailed layered technical breakdown will be added as project documentation is finalized.'}
+                  </p>
+                </div>
+              )}
+
+              {archLayers.length > 0 && (
+                <div className="architecture-layers-stack">
+                  {archLayers.map((layer, idx) => (
+                    <div key={idx} className="architecture-layer-item">
+                      <div className="layer-badge-col">
+                        <span className="layer-step-num">{idx + 1}</span>
+                      </div>
+                      <div className="layer-content-col">
+                        <h4 className="layer-title">{layer.name}</h4>
+                        <p className="layer-details">{layer.details}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
-          {activeTab === 'team' && (
+          {activeTab === 'team' && hasTeam && (
             <div className="modal-tab-stack">
               <div className="modal-content-box">
                 <h3 className="modal-subheading modal-subheading--accent">Team &amp; Contribution Attribution</h3>
@@ -260,19 +323,24 @@ export const ProjectModal = ({ project, onClose }) => {
                   In accordance with portfolio integrity principles, all projects distinguish between individual authorship and team collaborations.
                 </p>
                 <div className="team-attribution-details">
-                  <div>
-                    <strong>Operating Team: </strong>
-                    <span className="attribution-team-name">{project.team}</span>
-                  </div>
-                  <div>
-                    <strong>Nikhil&apos;s Contribution / Role: </strong>
-                    <span>{project.contribution}</span>
-                  </div>
+                  {project.team && (
+                    <div>
+                      <strong>Operating Team: </strong>
+                      <span className="attribution-team-name">{project.team}</span>
+                    </div>
+                  )}
+                  {project.contribution && (
+                    <div>
+                      <strong>Nikhil&apos;s Contribution / Role: </strong>
+                      <span>{project.contribution}</span>
+                    </div>
+                  )}
                   {project.competition && (
                     <div>
                       <strong>Competition / Showcase: </strong>
                       <span>
-                        {project.competition} ({project.year})
+                        {project.competition}
+                        {project.year ? ` (${project.year})` : ''}
                       </span>
                     </div>
                   )}
@@ -281,15 +349,15 @@ export const ProjectModal = ({ project, onClose }) => {
             </div>
           )}
 
-          {activeTab === 'evidence' && hasSlides && (
+          {activeTab === 'evidence' && hasSlides && currentSlide && (
             <div className="slide-viewer-container">
               <div className="slide-viewer-controls-bar">
                 <div className="slide-counter-group">
                   <span className="slide-counter-text">
-                    Slide <strong>{selectedSlideIndex + 1}</strong> of <strong>{project.presentation.slides.length}</strong>
+                    Slide <strong>{selectedSlideIndex + 1}</strong> of <strong>{slides.length}</strong>
                   </span>
                   <span className="badge badge-accent">
-                    {project.presentation.type || 'Presentation Deck'}
+                    {project.presentation?.type || 'Presentation Deck'}
                   </span>
                 </div>
                 <div className="slide-nav-buttons">
@@ -304,12 +372,12 @@ export const ProjectModal = ({ project, onClose }) => {
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
-                    disabled={selectedSlideIndex === project.presentation.slides.length - 1}
-                    onClick={() => setSelectedSlideIndex((prev) => Math.min(project.presentation.slides.length - 1, prev + 1))}
+                    disabled={selectedSlideIndex === slides.length - 1}
+                    onClick={() => setSelectedSlideIndex((prev) => Math.min(slides.length - 1, prev + 1))}
                   >
                     Next →
                   </button>
-                  {project.presentation.fileUrl && (
+                  {project.presentation?.fileUrl && (
                     <a
                       href={project.presentation.fileUrl}
                       target="_blank"
@@ -325,20 +393,20 @@ export const ProjectModal = ({ project, onClose }) => {
 
               <div className="slide-viewer-main">
                 <img
-                  src={project.presentation.slides[selectedSlideIndex].image}
-                  alt={project.presentation.slides[selectedSlideIndex].title}
+                  src={currentSlide.image}
+                  alt={currentSlide.title}
                   className="slide-viewer-img"
                 />
                 <div className="slide-viewer-caption">
                   <strong>
-                    Slide {project.presentation.slides[selectedSlideIndex].num}: {project.presentation.slides[selectedSlideIndex].title}
+                    Slide {currentSlide.num}: {currentSlide.title}
                   </strong>
-                  <p>{project.presentation.slides[selectedSlideIndex].caption}</p>
+                  <p>{currentSlide.caption}</p>
                 </div>
               </div>
 
               <div className="slide-thumbnails-rail">
-                {project.presentation.slides.map((s, idx) => (
+                {slides.map((s, idx) => (
                   <button
                     key={idx}
                     type="button"
@@ -357,7 +425,7 @@ export const ProjectModal = ({ project, onClose }) => {
         {/* Modal Footer */}
         <div className="modal-footer">
           <div className="modal-footer-status">
-            Status: <span>{project.status}</span>
+            Status: <span>{project.status || 'Documented'}</span>
           </div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onClose}>
             Close Case Study
@@ -366,4 +434,8 @@ export const ProjectModal = ({ project, onClose }) => {
       </div>
     </div>
   );
+
+  return createPortal(modalMarkup, document.body);
 };
+
+export default ProjectModal;

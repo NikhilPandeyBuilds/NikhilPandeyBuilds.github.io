@@ -73,9 +73,9 @@
 
   /* Z-indices */
   --z-normal: 1;
-  --z-sticky: 100;
-  --z-nav: 110;
+  --z-sticky: 90;
+  --z-nav: 100;
   --z-drawer: 200;
-  --z-modal: 500;
-  --z-toast: 600;
+  --z-modal: 9999;
+  --z-toast: 10000;
 }

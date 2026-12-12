@@ -2,6 +2,7 @@ import React, { useState, Suspense, lazy } from 'react';
 import { achievementCategories, hackathonsTimeline, projects, certifications } from '../data/siteData';
 import { Link } from '../router/Router';
 import { Reveal } from './Reveal';
+import { BodyPortal } from './BodyPortal';
 import { getAchievementThumbnail } from '../utils/achievementThumbnails';
 import { ArchitecturePlaceholder } from './ArchitecturePlaceholder';
 import { IconAward, IconUsers, IconArrowRight, IconCalendar, IconClose, IconExternalLink } from './Icons';
@@ -197,8 +198,9 @@ export const FeaturedHackathons = () => {
       )}
 
       {activeCert && (
-        <div
-          className="modal-overlay modal-backdrop"
+        <BodyPortal>
+          <div
+            className="modal-overlay modal-backdrop"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveCert(null);
           }}
@@ -260,7 +262,8 @@ export const FeaturedHackathons = () => {
               </button>
             </div>
           </div>
-        </div>
+          </div>
+        </BodyPortal>
       )}
     </section>
   );
