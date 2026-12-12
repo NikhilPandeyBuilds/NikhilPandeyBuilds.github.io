@@ -3,19 +3,19 @@ import { projects } from '../data/siteData';
 import { Link } from '../router/Router';
 import { Reveal } from './Reveal';
 import { ArchitecturePlaceholder } from './ArchitecturePlaceholder';
-import { IconArrowRight, IconExternalLink } from './Icons';
+import { IconArrowRight, IconExternalLink, IconFileText } from './Icons';
 
 const ProjectModal = lazy(() => import('./ProjectModal').then((m) => ({ default: m.ProjectModal })));
 
 /**
  * FeaturedProjects — Section 02: Selected Projects
  * Light editorial canvas with strictly THREE project cards in one row on desktop:
- * 1. Jeevni, 2. SevaUpasak, 3. Project Parakh.
+ * 1. Procure Agentic, 2. Project Parakh, 3. SevaUpasak.
  */
 export const FeaturedProjects = () => {
   const [activeModalProject, setActiveModalProject] = useState(null);
 
-  const featuredIds = ['jeevni', 'seva-upasak', 'project-parakh'];
+  const featuredIds = ['procure-agentic', 'project-parakh', 'seva-upasak'];
   const featuredList = featuredIds
     .map((id) => projects.find((p) => p.id === id))
     .filter(Boolean);
@@ -118,6 +118,17 @@ export const FeaturedProjects = () => {
                         <span>Case Study</span>
                         <IconArrowRight size={13} className="btn-arrow-icon" />
                       </button>
+
+                      {project.hasVentureDocs && project.ventureDocsUrl && (
+                        <Link
+                          to={project.ventureDocsUrl}
+                          className="btn btn-venture-docs btn-sm"
+                          title={`Explore ${project.ventureDocCount || 8} Venture Documents for ${project.title}`}
+                        >
+                          <IconFileText size={13} />
+                          <span>Venture Documentation</span>
+                        </Link>
+                      )}
 
                       <div className="project-external-links">
                         {project.liveUrl && (

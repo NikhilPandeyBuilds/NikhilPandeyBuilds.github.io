@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from '../router/Router';
 import { ArchitecturePlaceholder } from './ArchitecturePlaceholder';
 import {
   IconClose,
@@ -85,6 +86,16 @@ export const ProjectModal = ({ project, onClose }) => {
 
         {/* Action Quicklinks Bar */}
         <div className="project-modal-quicklinks">
+          {project.hasVentureDocs && project.ventureDocsUrl && (
+            <Link
+              to={project.ventureDocsUrl}
+              className="btn btn-venture-docs btn-sm"
+              onClick={onClose}
+            >
+              <IconFileText size={14} />
+              <span>Venture Documentation ({project.ventureDocCount || 8} Docs)</span>
+            </Link>
+          )}
           {project.liveUrl && (
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
               <IconExternalLink size={14} />

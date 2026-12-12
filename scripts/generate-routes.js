@@ -60,13 +60,30 @@ const routes = [
   {
     path: 'projects',
     title: 'Nikhil Pandey — Projects | AI/ML, Software & Product Development',
-    description: 'Explore evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey, including Project Lekh, Campus Hub, Synapse, and Jeevni.',
+    description: 'Explore evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey, including Procure Agentic, Project Parakh, SevaUpasak, Janraksha, and Project Lekh.',
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "name": "Nikhil Pandey — Projects | AI/ML, Software & Product Development",
       "url": `${CANONICAL_DOMAIN}/projects`,
       "description": "Evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey.",
+      "author": {
+        "@type": "Person",
+        "name": "Nikhil Pandey",
+        "url": `${CANONICAL_DOMAIN}/about`
+      }
+    }
+  },
+  {
+    path: 'projects/procure-agentic/venture-docs',
+    title: 'Procure Agentic — Venture Documentation (8 Documents) | Nikhil Pandey',
+    description: 'Browse and read all 8 Procure Agentic venture documents: Venture Dossier, PRD, Technical Architecture Blueprint, Market Intelligence, Business Model/GTM, Financial Plan, Legal & Governance, and Execution Evidence Register.',
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Procure Agentic — Venture Documentation | Nikhil Pandey",
+      "url": `${CANONICAL_DOMAIN}/projects/procure-agentic/venture-docs`,
+      "description": "Official 8-document Venture Documentation hub for Procure Agentic, a B2B industrial procurement workflow prototype.",
       "author": {
         "@type": "Person",
         "name": "Nikhil Pandey",

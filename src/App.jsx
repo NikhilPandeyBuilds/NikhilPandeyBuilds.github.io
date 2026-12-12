@@ -6,6 +6,7 @@ import { Toast } from './components/Toast';
 import { HomePage } from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
+import VentureDocsPage from './pages/VentureDocsPage';
 import HackathonsPage from './pages/HackathonsPage';
 import ExperiencePage from './pages/ExperiencePage';
 import CertificationsPage from './pages/CertificationsPage';
@@ -30,6 +31,8 @@ function AppContent() {
         return <AboutPage onToast={showToast} />;
       case '/projects':
         return <ProjectsPage onToast={showToast} />;
+      case '/projects/procure-agentic/venture-docs':
+        return <VentureDocsPage onToast={showToast} />;
       case '/hackathons':
         return <HackathonsPage onToast={showToast} />;
       case '/experience':

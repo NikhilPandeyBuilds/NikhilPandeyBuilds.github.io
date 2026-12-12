@@ -89,7 +89,25 @@ export function getProjectsJsonLd() {
     "@type": "CollectionPage",
     "name": "Nikhil Pandey — Projects | AI/ML, Software & Product Development",
     "url": getCanonicalUrl("/projects"),
-    "description": "Evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey.",
+    "description": "Evidence-backed engineering projects, live MVPs, and architecture prototypes built by Nikhil Pandey, including Procure Agentic, Project Parakh, SevaUpasak, Janraksha, and Project Lekh.",
+    "author": {
+      "@type": "Person",
+      "name": SITE_CONFIG.author,
+      "url": getCanonicalUrl("/about"),
+    },
+  };
+}
+
+/**
+ * Returns CollectionPage structured data for /projects/procure-agentic/venture-docs
+ */
+export function getVentureDocsJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Procure Agentic — Venture Documentation (8 Documents) | Nikhil Pandey",
+    "url": getCanonicalUrl("/projects/procure-agentic/venture-docs"),
+    "description": "Eight-document Venture Documentation hub for Procure Agentic covering the Venture Dossier, PRD, Technical Architecture Blueprint, Market Intelligence, Business Model/GTM, Financial Plan, Legal/Governance/Risk, and Execution Evidence Register.",
     "author": {
       "@type": "Person",
       "name": SITE_CONFIG.author,

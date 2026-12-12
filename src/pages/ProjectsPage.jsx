@@ -43,7 +43,7 @@ export const ProjectsPage = () => {
     <>
       <SEO
         title="Nikhil Pandey — Projects | AI/ML, Software & Product Development"
-        description="Explore verified engineering projects, prototypes, and system architectures built by Nikhil Pandey including Project Lekh, Campus Hub, Synapse, and Jeevni."
+        description="Explore verified engineering projects, prototypes, and system architectures built by Nikhil Pandey including Procure Agentic, Project Parakh, SevaUpasak, Janraksha, and Project Lekh."
         path="/projects"
         structuredData={getProjectsJsonLd()}
       />
@@ -164,6 +164,17 @@ export const ProjectsPage = () => {
                           <span>Case Study</span>
                           <IconArrowRight size={14} className="btn-arrow-icon" />
                         </button>
+
+                        {project.hasVentureDocs && project.ventureDocsUrl && (
+                          <Link
+                            to={project.ventureDocsUrl}
+                            className="btn btn-venture-docs btn-sm"
+                            title={`Explore ${project.ventureDocCount || 8} Venture Documents for ${project.title}`}
+                          >
+                            <IconFileText size={14} />
+                            <span>Venture Documentation</span>
+                          </Link>
+                        )}
 
                       <div className="project-external-links">
                         {project.liveUrl && (

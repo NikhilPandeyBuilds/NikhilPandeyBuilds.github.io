@@ -3,7 +3,7 @@ import React from 'react';
 /**
  * ArchitecturePlaceholder — Refined Light-Editorial Technical Blueprint Card
  * Rendered at 16:9 aspect ratio for projects without exported PNG slide captures
- * (Jeevni, Wanderly, TechiesLounge), preserving authentic architecture metadata.
+ * (Procure Agentic, Janraksha, Wanderly, TechiesLounge), preserving authentic architecture metadata.
  */
 export const ArchitecturePlaceholder = ({ project, compact = false }) => {
   if (!project) return null;
@@ -41,7 +41,13 @@ export const ArchitecturePlaceholder = ({ project, compact = false }) => {
               })}
             </div>
           )}
-          <div className="arch-placeholder-footer">Architecture Spec · Visuals Pending</div>
+          <div className="arch-placeholder-footer">
+            {project.hasVentureDocs
+              ? 'Architecture Spec · 8 Venture Docs'
+              : project.isMinimalListing
+              ? 'Public Safety · Documentation Pending'
+              : 'Architecture Spec · Visuals Pending'}
+          </div>
         </div>
       </div>
     </div>

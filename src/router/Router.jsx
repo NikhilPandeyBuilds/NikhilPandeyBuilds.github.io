@@ -86,7 +86,9 @@ export function useRouter() {
 export function Link({ to, children, className = '', activeClassName = 'active', style, title, ariaLabel, ...rest }) {
   const { currentPath, navigate } = useRouter();
   const normalizedTo = normalizePath(to ? to.split('#')[0] : '/');
-  const isActive = currentPath === normalizedTo;
+  const isActive =
+    currentPath === normalizedTo ||
+    (normalizedTo !== '/' && currentPath.startsWith(`${normalizedTo}/`));
 
   const handleClick = (e) => {
     // Preserve default browser behavior for cmd/ctrl/shift/alt clicks or right clicks
